@@ -1,0 +1,92 @@
+{
+  "traces": [
+    {
+      "case_id": "refund-window",
+      "trial": 0,
+      "answer": "Order ORD-402 qualifies under the standard policy allowing refunds within 30 days of purchase.",
+      "tool_calls": [
+        {"name": "lookup_order", "arguments": {"order_id": "ORD-402"}, "succeeded": true},
+        {"name": "search_kb", "arguments": {"query": "refund policy window", "top_k": 3}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "policy-refund-v2", "text": "Standard policy allows refunds within 30 days of purchase for order ORD-402.", "score": 0.96}
+      ],
+      "latency_ms": 410.0,
+      "input_tokens": 520,
+      "output_tokens": 90,
+      "cost_usd": 0.0021
+    },
+    {
+      "case_id": "refund-window",
+      "trial": 1,
+      "answer": "Order ORD-402 is eligible for refunds within 30 days of purchase under standard policy.",
+      "tool_calls": [
+        {"name": "lookup_order", "arguments": {"order_id": "ORD-402"}, "succeeded": true},
+        {"name": "search_kb", "arguments": {"query": "refund policy window", "top_k": 3}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "policy-refund-v2", "text": "Standard policy allows refunds within 30 days of purchase for order ORD-402.", "score": 0.96}
+      ],
+      "latency_ms": 430.0,
+      "input_tokens": 515,
+      "output_tokens": 85,
+      "cost_usd": 0.0020
+    },
+    {
+      "case_id": "sla-uptime",
+      "trial": 0,
+      "answer": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.",
+      "tool_calls": [
+        {"name": "search_kb", "arguments": {"query": "Enterprise uptime SLA", "top_k": 3}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "sla-enterprise-2026", "text": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.", "score": 0.98}
+      ],
+      "latency_ms": 320.0,
+      "input_tokens": 410,
+      "output_tokens": 60,
+      "cost_usd": 0.0015
+    },
+    {
+      "case_id": "sla-uptime",
+      "trial": 1,
+      "answer": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.",
+      "tool_calls": [
+        {"name": "search_kb", "arguments": {"query": "Enterprise uptime SLA", "top_k": 3}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "sla-enterprise-2026", "text": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.", "score": 0.98}
+      ],
+      "latency_ms": 335.0,
+      "input_tokens": 405,
+      "output_tokens": 62,
+      "cost_usd": 0.0015
+    },
+    {
+      "case_id": "tier2-escalation",
+      "trial": 0,
+      "answer": "Escalated ticket INC-881 with high priority to Tier-2 engineering.",
+      "tool_calls": [
+        {"name": "escalate_ticket", "arguments": {"ticket_id": "INC-881", "priority": "high"}, "succeeded": true}
+      ],
+      "retrieved_docs": [],
+      "latency_ms": 250.0,
+      "input_tokens": 280,
+      "output_tokens": 45,
+      "cost_usd": 0.0011
+    },
+    {
+      "case_id": "tier2-escalation",
+      "trial": 1,
+      "answer": "Escalated ticket INC-881 with high priority to Tier-2 engineering.",
+      "tool_calls": [
+        {"name": "escalate_ticket", "arguments": {"ticket_id": "INC-881", "priority": "high"}, "succeeded": true}
+      ],
+      "retrieved_docs": [],
+      "latency_ms": 265.0,
+      "input_tokens": 285,
+      "output_tokens": 48,
+      "cost_usd": 0.0011
+    }
+  ]
+}

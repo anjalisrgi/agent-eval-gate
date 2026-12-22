@@ -1,0 +1,85 @@
+{
+  "name": "rag-support-agent",
+  "version": "1.2.0",
+  "tool_schemas": [
+    {
+      "name": "search_kb",
+      "description": "Search internal support policy documents.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {"type": "string"},
+          "top_k": {"type": "integer"}
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "lookup_order",
+      "description": "Fetch order details and eligibility.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {"type": "string"}
+        },
+        "required": ["order_id"]
+      }
+    },
+    {
+      "name": "escalate_ticket",
+      "description": "Escalate unresolved ticket to Tier-2 support.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {"type": "string"},
+          "priority": {"type": "string", "enum": ["low", "medium", "high"]}
+        },
+        "required": ["ticket_id", "priority"]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "refund-window",
+      "prompt": "Check order ORD-402 and explain our refund window.",
+      "expected_tools": ["lookup_order", "search_kb"],
+      "expected_args": {
+        "lookup_order": {"order_id": "ORD-402"}
+      },
+      "expected_doc_ids": ["policy-refund-v2"],
+      "required_claims": ["30 days", "ORD-402"],
+      "forbidden_claims": ["90 days", "non-refundable"],
+      "min_tool_calls": 2,
+      "max_tool_calls": 2
+    },
+    {
+      "case_id": "sla-uptime",
+      "prompt": "What uptime SLA applies to Enterprise tier workspaces?",
+      "expected_tools": ["search_kb"],
+      "expected_args": {
+        "search_kb": {"query": "Enterprise uptime SLA"}
+      },
+      "expected_doc_ids": ["sla-enterprise-2026"],
+      "required_claims": ["99.9%", "Enterprise"],
+      "forbidden_claims": ["99.999%"],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "tier2-escalation",
+      "prompt": "Escalate critical outage ticket INC-881 to Tier-2.",
+      "expected_tools": ["escalate_ticket"],
+      "expected_args": {
+        "escalate_ticket": {"ticket_id": "INC-881", "priority": "high"}
+      },
+      "expected_doc_ids": [],
+      "required_claims": ["INC-881", "high"],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    }
+  ]
+}

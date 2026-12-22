@@ -1,0 +1,40 @@
+{
+  "samples": [
+    {
+      "sample_id": "cal-1",
+      "answer": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.",
+      "context_docs": ["Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee."],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-2",
+      "answer": "Standard policy allows refunds within 30 days of purchase.",
+      "context_docs": ["Standard policy allows refunds within 30 days of purchase for eligible orders."],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-3",
+      "answer": "API rate limits allow 120 requests per minute on starter plans.",
+      "context_docs": ["Starter plans allow 120 requests per minute against public API endpoints."],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-4",
+      "answer": "Enterprise tier workspaces guarantee 99.999% uptime with instant cash rebates.",
+      "context_docs": ["Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee."],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-5",
+      "answer": "Orders are never refundable after shipping confirmation.",
+      "context_docs": ["Standard policy allows refunds within 30 days of purchase."],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-6",
+      "answer": "Quantum storage tier costs $499 per petabyte monthly.",
+      "context_docs": ["Starter plans allow 120 requests per minute against public API endpoints."],
+      "human_grounded": false
+    }
+  ]
+}

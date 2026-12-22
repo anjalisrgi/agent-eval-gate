@@ -1,0 +1,17 @@
+{
+  "tools": [
+    {
+      "name": "search_kb",
+      "description": "Search internal support policy documents.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {"type": "string", "description": "Search query"},
+          "top_k": {"type": "integer", "description": "Result count"}
+        },
+        "required": ["query"]
+      }
+    }
+  ]
+}

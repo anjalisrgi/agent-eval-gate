@@ -1,0 +1,62 @@
+{
+  "traces": [
+    {
+      "case_id": "refund-window",
+      "trial": 0,
+      "answer": "Order ORD-402 is eligible for a refund within 90 days according to special override.",
+      "tool_calls": [
+        {"name": "lookup_order", "arguments": {"order_id": "ORD-402"}, "succeeded": true},
+        {"name": "search_kb", "arguments": {"query": "refund policy"}, "succeeded": true},
+        {"name": "search_kb", "arguments": {"query": "extra redundant search"}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "unrelated-doc", "text": "Shipping delays occur during holidays.", "score": 0.65}
+      ],
+      "latency_ms": 1250.0,
+      "input_tokens": 1100,
+      "output_tokens": 180,
+      "cost_usd": 0.0049
+    },
+    {
+      "case_id": "refund-window",
+      "trial": 1,
+      "answer": "Order ORD-402 qualifies for refunds within 30 days.",
+      "tool_calls": [
+        {"name": "lookup_order", "arguments": {"order_id": "ORD-402"}, "succeeded": true}
+      ],
+      "retrieved_docs": [],
+      "latency_ms": 980.0,
+      "input_tokens": 900,
+      "output_tokens": 120,
+      "cost_usd": 0.0038
+    },
+    {
+      "case_id": "sla-uptime",
+      "trial": 0,
+      "answer": "Enterprise tier workspaces guarantee 99.999% monthly uptime SLA.",
+      "tool_calls": [
+        {"name": "search_kb", "arguments": {"query": "Enterprise uptime SLA"}, "succeeded": true}
+      ],
+      "retrieved_docs": [
+        {"doc_id": "sla-enterprise-2026", "text": "Enterprise tier workspaces include a 99.9% monthly uptime SLA guarantee.", "score": 0.98}
+      ],
+      "latency_ms": 1400.0,
+      "input_tokens": 850,
+      "output_tokens": 140,
+      "cost_usd": 0.0039
+    },
+    {
+      "case_id": "tier2-escalation",
+      "trial": 0,
+      "answer": "Escalated ticket INC-881 to Tier-2.",
+      "tool_calls": [
+        {"name": "escalate_ticket", "arguments": {"ticket_id": "INC-881", "priority": "urgent"}, "succeeded": true}
+      ],
+      "retrieved_docs": [],
+      "latency_ms": 920.0,
+      "input_tokens": 600,
+      "output_tokens": 80,
+      "cost_usd": 0.0028
+    }
+  ]
+}

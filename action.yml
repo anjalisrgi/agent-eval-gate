@@ -1,0 +1,53 @@
+name: agent-eval-gate
+description: Regression test AI agents and RAG pipelines against quality, reliability, cost, latency, and schema contract gates.
+author: Anjali Gupta
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  dataset:
+    description: "Path to versioned golden evaluation dataset JSON"
+    required: true
+  traces:
+    description: "Path to candidate agent execution traces JSON"
+    required: true
+  baseline:
+    description: "Optional baseline report or traces JSON"
+    required: false
+    default: ""
+  baseline-tools:
+    description: "Optional baseline tool schemas JSON"
+    required: false
+    default: ""
+  candidate-tools:
+    description: "Optional candidate tool schemas JSON"
+    required: false
+    default: ""
+  calibration:
+    description: "Optional human-labeled calibration samples JSON"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install agent-eval-gate
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}[contracts]"
+
+    - name: Run agent-eval-gate
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(run --dataset "${{ inputs.dataset }}" --traces "${{ inputs.traces }}" --format github)
+        if [ -n "${{ inputs.baseline }}" ]; then
+          args+=(--baseline "${{ inputs.baseline }}")
+        fi
+        if [ -n "${{ inputs.baseline-tools }}" ] && [ -n "${{ inputs.candidate-tools }}" ]; then
+          args+=(--baseline-tools "${{ inputs.baseline-tools }}" --candidate-tools "${{ inputs.candidate-tools }}")
+        fi
+        if [ -n "${{ inputs.calibration }}" ]; then
+          args+=(--calibration "${{ inputs.calibration }}")
+        fi
+        agent-eval-gate "${args[@]}"

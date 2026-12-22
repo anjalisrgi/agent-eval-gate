@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-eval-gate"
+version = "0.1.0"
+description = "Regression testing and CI release gating framework for AI agents and RAG pipelines."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Anjali Gupta"}
+]
+keywords = ["llm-evals", "ai-agents", "rag", "qa", "regression-testing", "ci-cd", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+contracts = [
+  "toolschema-doctor @ git+https://github.com/anjalisrgi/toolschema-doctor.git@v0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/anjalisrgi/agent-eval-gate"
+Repository = "https://github.com/anjalisrgi/agent-eval-gate"
+Issues = "https://github.com/anjalisrgi/agent-eval-gate/issues"
+
+[project.scripts]
+agent-eval-gate = "agent_eval_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
