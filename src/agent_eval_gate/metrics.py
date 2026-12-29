@@ -217,3 +217,27 @@ def estimate_model_migration_cost(
         "target_cost_usd": round(dst_cost, 6),
         "cost_delta_pct": round(pct, 2),
     }
+
+
+def two_proportion_significance(
+    base_successes: int,
+    base_total: int,
+    cand_successes: int,
+    cand_total: int,
+) -> dict[str, float | bool]:
+    """Compute two-proportion z-statistic and two-sided p-value for regression confidence."""
+    if base_total <= 0 or cand_total <= 0:
+        return {"z_stat": 0.0, "p_value": 1.0, "significant_at_95": False}
+    p1 = base_successes / base_total
+    p2 = cand_successes / cand_total
+    pooled = (base_successes + cand_successes) / (base_total + cand_total)
+    se = math.sqrt(max(pooled * (1.0 - pooled) * (1.0 / base_total + 1.0 / cand_total), 0.0))
+    if se <= 1e-12:
+        return {"z_stat": 0.0, "p_value": 1.0, "significant_at_95": False}
+    z = (p2 - p1) / se
+    p_val = math.erfc(abs(z) / math.sqrt(2.0))
+    return {
+        "z_stat": round(z, 4),
+        "p_value": round(p_val, 6),
+        "significant_at_95": p_val < 0.05,
+    }

@@ -35,6 +35,7 @@ from agent_eval_gate.metrics import (
     estimate_model_migration_cost,
     evaluate_dataset,
     nearest_rank_percentile,
+    two_proportion_significance,
 )
 from agent_eval_gate.models import (
     AggregateMetrics,
@@ -108,5 +109,6 @@ __all__ = [
     "render_inspector_html",
     "render_mutation_html",
     "run_mutation_suite",
+    "two_proportion_significance",
     "wilson_interval",
 ]

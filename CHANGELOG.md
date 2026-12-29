@@ -4,6 +4,11 @@ All notable changes to `agent-eval-gate` are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-29
+
+### Added
+- **Statistical regression confidence (`two_proportion_significance`)**: computes baseline-vs-candidate two-proportion z-statistic, two-sided p-value, and 95% confidence flag (`completion_regression_z`, `completion_regression_p_value`) in `AggregateMetrics` baseline deltas (`gate.py`).
+
 ## [0.2.0] - 2026-12-29
 
 ### Added

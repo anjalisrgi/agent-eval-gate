@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-eval-gate"
-version = "0.2.0"
+version = "0.2.1"
 description = "Regression testing and CI release gating framework for AI agents and RAG pipelines."
 readme = "README.md"
 license = {text = "MIT"}

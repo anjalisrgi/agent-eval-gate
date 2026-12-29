@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from agent_eval_gate.checks import check_tool_contracts
+from agent_eval_gate.metrics import two_proportion_significance
 from agent_eval_gate.models import (
     AggregateMetrics,
     CalibrationMetrics,
@@ -71,6 +72,14 @@ def evaluate_release_gate(
         )
 
     if baseline is not None:
+        base_ok = baseline.successful_task_count or round(baseline.task_completion_rate * baseline.trial_count)
+        cand_ok = candidate.successful_task_count or round(candidate.task_completion_rate * candidate.trial_count)
+        sig = two_proportion_significance(
+            base_ok, baseline.trial_count, cand_ok, candidate.trial_count
+        )
+        deltas["completion_regression_z"] = float(sig["z_stat"])
+        deltas["completion_regression_p_value"] = float(sig["p_value"])
+        deltas["completion_significant_95"] = 1.0 if sig["significant_at_95"] else 0.0
         for _, metric_attr, _ in _QUALITY_FLOORS:
             cand_val = float(getattr(candidate, metric_attr))
             base_val = float(getattr(baseline, metric_attr))

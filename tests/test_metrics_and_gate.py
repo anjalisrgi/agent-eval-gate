@@ -12,7 +12,11 @@ from agent_eval_gate.checks import check_tool_contracts
 from agent_eval_gate.dataset import load_calibration_samples, load_dataset, load_traces
 from agent_eval_gate.gate import evaluate_release_gate
 from agent_eval_gate.judge import calibrate_judge
-from agent_eval_gate.metrics import evaluate_dataset, nearest_rank_percentile
+from agent_eval_gate.metrics import (
+    evaluate_dataset,
+    nearest_rank_percentile,
+    two_proportion_significance,
+)
 from agent_eval_gate.models import EvalCase, EvalDataset, GateThresholds
 
 EXAMPLES_DIR = Path(__file__).resolve().parents[1] / "examples" / "rag_agent_v1"
@@ -114,6 +118,12 @@ class TestMetricsAndGate(unittest.TestCase):
         self.assertTrue(
             any(c["code"] == "TSD103" and c["severity"] == "breaking" for c in changes)
         )
+
+    def test_two_proportion_significance_computes_z_and_p(self) -> None:
+        sig = two_proportion_significance(95, 100, 60, 100)
+        self.assertLess(float(sig["z_stat"]), -4.0)
+        self.assertLess(float(sig["p_value"]), 0.001)
+        self.assertTrue(sig["significant_at_95"])
 
 
 if __name__ == "__main__":
