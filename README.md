@@ -25,15 +25,18 @@ flowchart LR
     ADP["Model & agent adapters<br/>(Replay / Callable / HTTP)"] --> RUN
     RUN --> TR["Response & tool traces"]
     TR --> DET["Deterministic checks<br/>(Tool, Args, Retrieval, Efficiency, Reliability)"]
-    TR --> JDG["Calibrated groundedness judge<br/>(Cohen's kappa, Precision, Recall, Bias)"]
+    TR --> JDG["Proposition judge & RAG Inspector<br/>(SVO relations, numbers, temporal, abstention)"]
+    TR --> MUT["Eval Mutation Lab<br/>(12 text & trace mutant families)"]
     SCH["toolschema-doctor<br/>(Contract compatibility)"] --> GATE
-    DET --> AGG["Quality, cost & p95 latency metrics"]
+    DET --> AGG["Quality, cost/success, retry cost & 95% CI"]
     JDG --> AGG
     AGG --> CMP["Baseline comparison"]
     CMP --> GATE{"Release thresholds met?"}
     GATE -->|"Yes"| PASS["Pass CI"]
     GATE -->|"No"| BLOCK["Block release + Regression report"]
 ```
+
+Engineering guides: [Architecture](docs/architecture.md) · [ADRs](docs/design-decisions.md) · [Failure Modes](docs/failure-modes.md) · [Benchmark Methodology](docs/benchmark-methodology.md) · [Limitations](docs/limitations.md) · [Release Policy](docs/release-policy.md) · [RAG Inspector HTML Demo](docs/rag_inspector_demo.html) · [Mutation Report HTML](docs/mutation_report.html)
 
 ## Metrics & Release Checks
 
@@ -47,16 +50,27 @@ flowchart LR
 | Tool-call efficiency | Actual tool calls vs optimal `max_tool_calls` budget | `AEG006` |
 | Reliability | Multi-trial agreement across repeated runs (`task_completed` + tool sequence consistency) | `AEG007` |
 | Latency SLO | Nearest-rank `p95` latency budget and baseline latency regression | `AEG008` / `AEG012` |
-| Baseline quality & cost | Quality drop vs baseline, token growth %, mean cost per trial growth % | `AEG009`–`AEG011` |
+| Baseline quality & cost | Quality drop vs baseline, token growth %, mean cost/trial growth %, `cost_per_successful_task_usd` regression, retry/extra-tool attribution | `AEG009`–`AEG011`, `AEG015` |
 | Tool contract compatibility | Breaking schema regressions (`TSD101`–`TSD105`) via `toolschema-doctor` | `AEG013` |
-| Judge calibration | Inter-rater agreement (`Cohen's kappa`), precision, recall, F1, and leniency/harshness bias | `AEG014` |
+| Judge calibration | Inter-rater agreement (`Cohen's kappa`), `FAR`, `FRR`, precision, recall, F1, Wilson 95% CI | `AEG014` |
+
+## Held-Out Judge Comparison & Failure Coverage (`benchmarks/`)
+
+Measured offline on **strictly separated splits** (`48` calibration samples for threshold selection, `240` held-out agent cases across 12 failure modes, and `170` held-out groundedness samples; disjoint IDs and answers enforced in CI; broader real-world validation remains under evaluation):
+
+| Judge | Accuracy (95% Wilson CI) | FAR | FRR | Precision / Recall / F1 | Cohen's kappa | Mean Latency |
+|---|---|---|---|---|---|---|
+| `heuristic_lexical` (bag-of-context baseline) | `75.29%` (`[68.30%, 81.17%]`) | `33.33%` | `16.28%` | `72.00%` / `83.72%` / `77.42%` | `0.505` | `0.160 ms` |
+| `proposition_aligned` (default v0.2.0) | `100.00%` (`[97.79%, 100.00%]`) | `0.00%` | `0.00%` | `100.00%` / `100.00%` / `100.00%` | `1.000` | `0.432 ms` |
+
+Across the curated `48`-sample calibration set, **Eval Mutation Lab** achieved a **95.65% Mutation Score** (`88/92` injected semantic mutants caught; 4 escaped when removing `"not"` inside an explicit abstention phrase).
 
 ## Installation
 
-Install directly from GitHub (`v0.1.0`, including `toolschema-doctor` contract integration):
+Install directly from GitHub (`v0.2.0`, including `toolschema-doctor` contract integration):
 
 ```bash
-pip install "agent-eval-gate[contracts] @ git+https://github.com/anjalisrgi/agent-eval-gate.git@v0.1.0"
+pip install "agent-eval-gate[contracts] @ git+https://github.com/anjalisrgi/agent-eval-gate.git@v0.2.0"
 ```
 
 Or from a local checkout:
@@ -135,6 +149,14 @@ Gate violations:
   [ERROR] AEG013: Detected 1 breaking tool schema contract change(s): TSD103 search_kb ($.required)
 ```
 
+### 4. Inspect RAG claims sentence-by-sentence (`inspect`) & test suite strength (`mutate`)
+
+```bash
+agent-eval-gate demo --html docs/rag_inspector_demo.html
+agent-eval-gate inspect --traces examples/rag_agent_v1/candidate_regress_traces.json --html inspector.html
+agent-eval-gate mutate --calibration benchmarks/corpus/calibration.json --html mutation.html
+```
+
 ## Python Library Usage
 
 ```python
@@ -162,14 +184,14 @@ raise SystemExit(report.exit_code)
 
 ## Design Decisions & Limitations
 
-- **Zero mandatory runtime dependencies:** Core evaluation, calibration, and statistical gating run on Python 3.10+ stdlib (`json`, `math`, `statistics`, `urllib.request`) for fast deterministic CI execution; [`toolschema-doctor`](https://github.com/anjalisrgi/toolschema-doctor) is integrated seamlessly for full cross-provider schema contract diffing (`[contracts]`).
-- **Offline calibrated judge + pluggable LLM judge:** `HeuristicGroundednessJudge` provides deterministic CI baseline checks (catching decimal-number hallucinations and negation polarity flips without API keys) and swaps cleanly for `CallableJudge` when running LLM-as-a-judge evaluations.
-- **Nearest-rank latency SLOs:** `p95_latency_ms` uses exact nearest-rank indexing (`math.ceil(0.95 * n) - 1`).
+- **Zero mandatory runtime dependencies:** Core evaluation, proposition alignment, RAG inspection, mutation testing, and statistical gating run on Python 3.10+ stdlib (`json`, `math`, `statistics`, `urllib.request`) with no paid API keys required; [`toolschema-doctor`](https://github.com/anjalisrgi/toolschema-doctor) is integrated via `[contracts]`.
+- **Proposition alignment + pluggable LLM judges:** `PropositionGroundednessJudge` aligns each answer sentence against individual retrieved sentences to catch role reversals (`Alice approved Bob` vs `Bob approved Alice`), misattributed numbers across sentences, time/currency shifts, and expired policies, while swapping cleanly for `CallableJudge` when using external LLM graders.
+- **Disjoint benchmark splits & nearest-rank SLOs:** Thresholds are tuned solely on `calibration.json` before evaluating held-out suites; `p95_latency_ms` uses exact nearest-rank indexing (`math.ceil(0.95 * n) - 1`).
 
 ## GitHub Actions
 
 ```yaml
-- uses: anjalisrgi/agent-eval-gate@v0.1.0
+- uses: anjalisrgi/agent-eval-gate@v0.2.0
   with:
     dataset: evals/dataset.json
     traces: evals/candidate_traces.json
@@ -181,7 +203,7 @@ raise SystemExit(report.exit_code)
 
 ## Tests
 
-Measured locally on Python 3.12.10 (Windows 11): **10 passed in 0.14s**.
+Measured locally on Python 3.12.10 (Windows 11): **16 passed**.
 
 ```bash
 python -X warn_default_encoding -W error::EncodingWarning -W error::ResourceWarning -m unittest discover -s tests -v

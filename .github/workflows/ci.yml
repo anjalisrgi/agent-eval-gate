@@ -31,5 +31,11 @@ jobs:
       - name: Run unit tests
         run: python -X warn_default_encoding -W error::EncodingWarning -W error::ResourceWarning -m unittest discover -s tests -v
 
+      - name: Verify separated benchmark & offline regression blocking gate
+        run: |
+          python benchmarks/run_benchmark.py
+          agent-eval-gate demo
+          python -c "import sys; from pathlib import Path; from agent_eval_gate.cli import main; rc = main(['run', '--dataset', 'examples/rag_agent_v1/dataset.json', '--traces', 'examples/rag_agent_v1/candidate_regress_traces.json', '--baseline', 'examples/rag_agent_v1/baseline_traces.json', '--calibration', 'examples/rag_agent_v1/calibration.json']); sys.exit(0 if rc == 1 else 1)"
+
       - name: CLI smoke check
         run: agent-eval-gate --help
