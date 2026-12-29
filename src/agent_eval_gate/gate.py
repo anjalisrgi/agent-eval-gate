@@ -137,6 +137,33 @@ def evaluate_release_gate(
                     )
                 )
 
+        if (
+            cfg.max_cost_per_success_increase_pct is not None
+            and baseline.cost_per_successful_task_usd > 0
+            and candidate.cost_per_successful_task_usd > 0
+        ):
+            cps_pct = (
+                (candidate.cost_per_successful_task_usd - baseline.cost_per_successful_task_usd)
+                / baseline.cost_per_successful_task_usd
+            ) * 100.0
+            deltas["cost_per_success_increase_pct"] = round(cps_pct, 2)
+            if cps_pct > cfg.max_cost_per_success_increase_pct:
+                violations.append(
+                    GateViolation(
+                        code="AEG015",
+                        metric="cost_per_successful_task_usd",
+                        severity="error",
+                        message=(
+                            f"Cost per successful task grew by +{cps_pct:.1f}% "
+                            f"(${baseline.cost_per_successful_task_usd:.5f} -> "
+                            f"${candidate.cost_per_successful_task_usd:.5f}, "
+                            f"limit +{cfg.max_cost_per_success_increase_pct:.1f}%)"
+                        ),
+                        actual=round(cps_pct, 2),
+                        threshold=cfg.max_cost_per_success_increase_pct,
+                    )
+                )
+
         if baseline.p95_latency_ms > 0:
             lat_pct = (
                 (candidate.p95_latency_ms - baseline.p95_latency_ms)
@@ -219,8 +246,13 @@ def format_text_report(report: GateReport) -> str:
         f"Efficiency: {m.tool_call_efficiency:.1%}",
         f"  Retrieval recall: {m.retrieval_recall:.1%} (MRR {m.retrieval_mrr:.3f}) | "
         f"Groundedness: {m.groundedness_score:.1%}",
-        f"  Task completion: {m.task_completion_rate:.1%} | Reliability: {m.reliability_consistency:.1%}",
-        f"  Cost: ${m.mean_cost_per_trial_usd:.5f}/trial ({m.mean_tokens_per_trial:.1f} tokens) | "
+        f"  Task completion: {m.task_completion_rate:.1%} "
+        f"(95% CI [{m.completion_ci_95_low:.1%}, {m.completion_ci_95_high:.1%}]) | "
+        f"Reliability: {m.reliability_consistency:.1%}",
+        f"  Cost: ${m.mean_cost_per_trial_usd:.5f}/trial | "
+        f"Cost/success: ${m.cost_per_successful_task_usd:.5f} "
+        f"(retry ${m.retry_cost_usd:.5f}, extra-tool ${m.unnecessary_tool_cost_usd:.5f}) | "
+        f"Tokens: {m.mean_tokens_per_trial:.1f} | "
         f"Latency p50={m.p50_latency_ms:.1f} ms p95={m.p95_latency_ms:.1f} ms",
     ]
     if report.violations:
@@ -250,6 +282,7 @@ def format_markdown_report(report: GateReport) -> str:
         f"| Tool Efficiency | {m.tool_call_efficiency:.1%} | {report.baseline_deltas.get('tool_call_efficiency_delta', 0.0):+.3f} |",
         f"| Reliability | {m.reliability_consistency:.1%} | {report.baseline_deltas.get('reliability_consistency_delta', 0.0):+.3f} |",
         f"| Mean Tokens / Trial | {m.mean_tokens_per_trial:.1f} | {report.baseline_deltas.get('token_increase_pct', 0.0):+.1f}% |",
+        f"| Cost / Successful Task | ${m.cost_per_successful_task_usd:.5f} | {report.baseline_deltas.get('cost_per_success_increase_pct', 0.0):+.1f}% |",
         f"| p95 Latency (ms) | {m.p95_latency_ms:.2f} | {report.baseline_deltas.get('p95_latency_regression_pct', 0.0):+.1f}% |",
     ]
     if report.violations:

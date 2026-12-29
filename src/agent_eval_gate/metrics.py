@@ -15,7 +15,11 @@ from agent_eval_gate.checks import (
     check_tool_selection,
     extract_tool_schemas,
 )
-from agent_eval_gate.judge import GroundednessJudge, HeuristicGroundednessJudge
+from agent_eval_gate.judge import (
+    GroundednessJudge,
+    PropositionGroundednessJudge,
+    wilson_interval,
+)
 from agent_eval_gate.models import AggregateMetrics, AgentTrace, EvalDataset, TrialEvaluation
 
 
@@ -56,6 +60,25 @@ def _evaluate_trial(
         )
 
     notes = tuple([*sel_notes, *arg_notes, *ret_notes, *eff_notes, *comp_notes])
+    total_calls = len(trace.tool_calls)
+    seen_calls: set[tuple[str, str]] = set()
+    retries = 0
+    for tc in trace.tool_calls:
+        sig = (tc.name, repr(sorted(tc.arguments.items())))
+        if not tc.succeeded or sig in seen_calls:
+            retries += 1
+        seen_calls.add(sig)
+
+    max_allowed = (
+        case_obj.max_tool_calls
+        if case_obj.max_tool_calls is not None
+        else max(len(case_obj.expected_tools), 1)
+    )
+    unnecessary = max(0, total_calls - max_allowed)
+    per_call_cost = (trace.cost_usd / total_calls) if total_calls else 0.0
+    retry_cost = round(retries * per_call_cost, 6)
+    unnecessary_cost = round(max(0, unnecessary - retries) * per_call_cost, 6)
+
     return TrialEvaluation(
         case_id=case_obj.case_id,
         trial=trace.trial,
@@ -70,6 +93,10 @@ def _evaluate_trial(
         total_tokens=trace.total_tokens,
         cost_usd=trace.cost_usd,
         notes=notes,
+        retry_count=retries,
+        unnecessary_tool_calls=unnecessary,
+        retry_cost_usd=retry_cost,
+        unnecessary_tool_cost_usd=unnecessary_cost,
     )
 
 
@@ -103,7 +130,7 @@ def evaluate_dataset(
     groundedness_threshold: float = 0.55,
 ) -> tuple[AggregateMetrics, tuple[TrialEvaluation, ...]]:
     """Run evaluation across all dataset cases and aggregate quality, cost, and latency."""
-    active_judge = judge or HeuristicGroundednessJudge()
+    active_judge = judge or PropositionGroundednessJudge()
     schemas_by_name = extract_tool_schemas(dataset.tool_schemas)
 
     trial_evals: list[TrialEvaluation] = []
@@ -134,6 +161,11 @@ def evaluate_dataset(
     latencies = [t.latency_ms for t in trial_evals]
     total_tokens = sum(t.total_tokens for t in trial_evals)
     total_cost = sum(t.cost_usd for t in trial_evals)
+    successful_cnt = sum(1 for t in trial_evals if t.task_completed)
+    total_retry_cost = sum(t.retry_cost_usd for t in trial_evals)
+    total_unnec_cost = sum(t.unnecessary_tool_cost_usd for t in trial_evals)
+    cost_per_success = (total_cost / successful_cnt) if successful_cnt else total_cost
+    ci_low, ci_high = wilson_interval(successful_cnt, n)
 
     agg = AggregateMetrics(
         dataset_name=dataset.name,
@@ -145,7 +177,7 @@ def evaluate_dataset(
         retrieval_recall=round(sum(t.retrieval_recall for t in trial_evals) / n, 4) if n else 0.0,
         retrieval_mrr=round(sum(t.retrieval_mrr for t in trial_evals) / n, 4) if n else 0.0,
         groundedness_score=round(sum(t.groundedness_score for t in trial_evals) / n, 4) if n else 0.0,
-        task_completion_rate=round(sum(1 for t in trial_evals if t.task_completed) / n, 4) if n else 0.0,
+        task_completion_rate=round(successful_cnt / n, 4) if n else 0.0,
         tool_call_efficiency=round(sum(t.tool_call_efficiency for t in trial_evals) / n, 4) if n else 0.0,
         reliability_consistency=_compute_reliability(trials_by_case),
         total_tokens=total_tokens,
@@ -154,5 +186,34 @@ def evaluate_dataset(
         mean_cost_per_trial_usd=round(total_cost / n, 6) if n else 0.0,
         p50_latency_ms=round(statistics.median(latencies), 2) if latencies else 0.0,
         p95_latency_ms=round(nearest_rank_percentile(latencies, 95.0), 2) if latencies else 0.0,
+        successful_task_count=successful_cnt,
+        cost_per_successful_task_usd=round(cost_per_success, 6),
+        retry_cost_usd=round(total_retry_cost, 6),
+        unnecessary_tool_cost_usd=round(total_unnec_cost, 6),
+        completion_ci_95_low=ci_low,
+        completion_ci_95_high=ci_high,
     )
     return agg, tuple(trial_evals)
+
+
+def estimate_model_migration_cost(
+    traces: list[AgentTrace],
+    *,
+    source_input_per_1k: float,
+    source_output_per_1k: float,
+    target_input_per_1k: float,
+    target_output_per_1k: float,
+) -> dict[str, float]:
+    """Compare token-weighted cost across model pricing tiers before migration."""
+    in_tok = sum(t.input_tokens for t in traces)
+    out_tok = sum(t.output_tokens for t in traces)
+    src_cost = (in_tok / 1000.0) * source_input_per_1k + (out_tok / 1000.0) * source_output_per_1k
+    dst_cost = (in_tok / 1000.0) * target_input_per_1k + (out_tok / 1000.0) * target_output_per_1k
+    pct = ((dst_cost - src_cost) / src_cost * 100.0) if src_cost > 0 else 0.0
+    return {
+        "input_tokens": float(in_tok),
+        "output_tokens": float(out_tok),
+        "source_cost_usd": round(src_cost, 6),
+        "target_cost_usd": round(dst_cost, 6),
+        "cost_delta_pct": round(pct, 2),
+    }

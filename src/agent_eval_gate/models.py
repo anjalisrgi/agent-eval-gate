@@ -113,6 +113,35 @@ class CalibrationMetrics:
     accuracy: float
     cohens_kappa: float
     bias: float
+    false_acceptance_rate: float = 0.0
+    false_rejection_rate: float = 0.0
+    ci_95_low: float = 0.0
+    ci_95_high: float = 1.0
+    mean_latency_ms: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True, slots=True)
+class JudgeComparisonResult:
+    """Held-out comparison metrics across candidate groundedness judges."""
+
+    judge_name: str
+    sample_count: int
+    threshold: float
+    false_acceptance_rate: float
+    false_rejection_rate: float
+    precision: float
+    recall: float
+    f1: float
+    accuracy: float
+    cohens_kappa: float
+    bias: float
+    ci_95_low: float
+    ci_95_high: float
+    mean_latency_ms: float
+    cost_per_trace_usd: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -135,6 +164,10 @@ class TrialEvaluation:
     total_tokens: int
     cost_usd: float
     notes: tuple[str, ...] = ()
+    retry_count: int = 0
+    unnecessary_tool_calls: int = 0
+    retry_cost_usd: float = 0.0
+    unnecessary_tool_cost_usd: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -165,6 +198,12 @@ class AggregateMetrics:
     mean_cost_per_trial_usd: float
     p50_latency_ms: float
     p95_latency_ms: float
+    successful_task_count: int = 0
+    cost_per_successful_task_usd: float = 0.0
+    retry_cost_usd: float = 0.0
+    unnecessary_tool_cost_usd: float = 0.0
+    completion_ci_95_low: float = 0.0
+    completion_ci_95_high: float = 1.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -188,6 +227,7 @@ class GateThresholds:
     max_latency_regression_pct: float = 25.0
     min_judge_kappa: float = 0.60
     fail_on_breaking_contracts: bool = True
+    max_cost_per_success_increase_pct: float | None = 35.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

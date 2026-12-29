@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-eval-gate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Regression testing and CI release gating framework for AI agents and RAG pipelines."
 readme = "README.md"
 license = {text = "MIT"}
@@ -30,7 +30,7 @@ dependencies = []
 
 [project.optional-dependencies]
 contracts = [
-  "toolschema-doctor @ git+https://github.com/anjalisrgi/toolschema-doctor.git@v0.3.0",
+  "toolschema-doctor @ git+https://github.com/anjalisrgi/toolschema-doctor.git@v0.4.0",
 ]
 
 [project.urls]

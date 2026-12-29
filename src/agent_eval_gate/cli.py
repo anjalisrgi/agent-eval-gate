@@ -21,9 +21,32 @@ from agent_eval_gate.gate import (
     format_markdown_report,
     format_text_report,
 )
-from agent_eval_gate.judge import calibrate_judge
+from agent_eval_gate.inspector import (
+    format_inspector_text,
+    inspect_trace,
+    render_inspector_html,
+)
+from agent_eval_gate.judge import (
+    HeuristicGroundednessJudge,
+    PropositionGroundednessJudge,
+    calibrate_judge,
+)
 from agent_eval_gate.metrics import evaluate_dataset
-from agent_eval_gate.models import AggregateMetrics, GateThresholds
+from agent_eval_gate.models import (
+    AggregateMetrics,
+    AgentTrace,
+    EvalCase,
+    EvalDataset,
+    GateThresholds,
+    JudgeCalibrationSample,
+    RetrievedDoc,
+    ToolCall,
+)
+from agent_eval_gate.mutations import (
+    format_mutation_text,
+    render_mutation_html,
+    run_mutation_suite,
+)
 
 
 def _metrics_from_report_file(path: Path) -> AggregateMetrics:
@@ -64,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--candidate-tools", type=Path, default=None, help="Optional candidate tool schemas JSON.")
     p_run.add_argument("--calibration", type=Path, default=None, help="Optional human judge calibration JSON.")
     p_run.add_argument("--thresholds", type=Path, default=None, help="Optional GateThresholds JSON.")
+    p_run.add_argument("--judge", choices=("proposition", "heuristic"), default="proposition")
     p_run.add_argument("--format", choices=("text", "json", "markdown", "github"), default="text")
     p_run.add_argument("-o", "--output", type=Path, default=None, help="Write JSON report to file.")
 
@@ -75,8 +99,28 @@ def main(argv: list[str] | None = None) -> int:
 
     p_cal = sub.add_parser("calibrate", help="Evaluate judge agreement against human labels.")
     p_cal.add_argument("--dataset", required=True, type=Path, help="Calibration samples JSON.")
+    p_cal.add_argument("--judge", choices=("proposition", "heuristic"), default="proposition")
     p_cal.add_argument("--min-kappa", type=float, default=0.60)
     p_cal.add_argument("--json", action="store_true", help="Emit JSON output.")
+
+    p_ins = sub.add_parser("inspect", help="Run RAG Evidence Inspector on trace answers vs context docs.")
+    p_ins.add_argument("--traces", required=True, type=Path, help="Execution traces JSON.")
+    p_ins.add_argument("--case", default=None, help="Optional case_id filter.")
+    p_ins.add_argument("--threshold", type=float, default=0.55)
+    p_ins.add_argument("--format", choices=("text", "json"), default="text")
+    p_ins.add_argument("--html", type=Path, default=None, help="Optional standalone HTML dashboard.")
+
+    p_mut = sub.add_parser("mutate", help="Run Eval Mutation Lab against judges & trace checks.")
+    p_mut.add_argument("--calibration", required=True, type=Path, help="Groundedness calibration JSON.")
+    p_mut.add_argument("--dataset", type=Path, default=None, help="Optional EvalDataset JSON for trace mutations.")
+    p_mut.add_argument("--traces", type=Path, default=None, help="Optional baseline traces JSON.")
+    p_mut.add_argument("--judge", choices=("proposition", "heuristic"), default="proposition")
+    p_mut.add_argument("--threshold", type=float, default=0.55)
+    p_mut.add_argument("--format", choices=("text", "json"), default="text")
+    p_mut.add_argument("--html", type=Path, default=None, help="Optional standalone HTML report.")
+
+    p_demo = sub.add_parser("demo", help="Run an offline end-to-end showcase without paid API keys.")
+    p_demo.add_argument("--html", type=Path, default=None, help="Optional HTML dashboard output path.")
 
     args = parser.parse_args(argv)
 
@@ -84,17 +128,23 @@ def main(argv: list[str] | None = None) -> int:
         dataset = load_dataset(args.dataset)
         cand_traces = load_traces(args.traces)
         thresholds = load_thresholds(args.thresholds) if args.thresholds else GateThresholds()
+        active_judge = (
+            HeuristicGroundednessJudge()
+            if args.judge == "heuristic"
+            else PropositionGroundednessJudge()
+        )
 
         calibration = None
         judge_thresh = 0.55
         if args.calibration is not None:
             samples = load_calibration_samples(args.calibration)
-            calibration = calibrate_judge(samples)
+            calibration = calibrate_judge(samples, judge=active_judge)
             judge_thresh = calibration.threshold
 
         cand_metrics, trial_evals = evaluate_dataset(
             dataset,
             ReplayAdapter(cand_traces),
+            judge=active_judge,
             groundedness_threshold=judge_thresh,
         )
 
@@ -108,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
                 baseline_metrics, _ = evaluate_dataset(
                     dataset,
                     ReplayAdapter(base_traces),
+                    judge=active_judge,
                     groundedness_threshold=judge_thresh,
                 )
 
@@ -146,19 +197,122 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "calibrate":
         samples = load_calibration_samples(args.dataset)
-        cal = calibrate_judge(samples)
+        active_judge = (
+            HeuristicGroundednessJudge()
+            if args.judge == "heuristic"
+            else PropositionGroundednessJudge()
+        )
+        cal = calibrate_judge(samples, judge=active_judge)
         if args.json:
             print(json.dumps(cal.to_dict(), indent=2))
         else:
             print(
-                f"Calibration ({cal.sample_count} samples): threshold={cal.threshold:.2f} | "
-                f"precision={cal.precision:.2%} | recall={cal.recall:.2%} | "
-                f"kappa={cal.cohens_kappa:.3f} | bias={cal.bias:+.3f}"
+                f"Calibration ({cal.sample_count} samples, {args.judge}): "
+                f"threshold={cal.threshold:.2f} | precision={cal.precision:.2%} | "
+                f"recall={cal.recall:.2%} | FAR={cal.false_acceptance_rate:.2%} | "
+                f"FRR={cal.false_rejection_rate:.2%} | kappa={cal.cohens_kappa:.3f} | "
+                f"CI95=[{cal.ci_95_low:.2%}, {cal.ci_95_high:.2%}]"
             )
         return 0 if cal.cohens_kappa >= args.min_kappa else 1
 
+    if args.command == "inspect":
+        traces = load_traces(args.traces)
+        if args.case:
+            traces = [t for t in traces if t.case_id == args.case]
+        reports = [inspect_trace(t, support_threshold=args.threshold) for t in traces]
+        if args.html is not None:
+            args.html.write_text(render_inspector_html(reports), encoding="utf-8")
+        if args.format == "json":
+            print(json.dumps([r.to_dict() for r in reports], indent=2))
+        else:
+            print(format_inspector_text(reports))
+        has_bad = any(r.contradicted_count > 0 or r.unsupported_count > 0 for r in reports)
+        return 1 if has_bad else 0
+
+    if args.command == "mutate":
+        samples = load_calibration_samples(args.calibration)
+        dataset = load_dataset(args.dataset) if args.dataset else None
+        traces = load_traces(args.traces) if args.traces else None
+        active_judge = (
+            HeuristicGroundednessJudge()
+            if args.judge == "heuristic"
+            else PropositionGroundednessJudge()
+        )
+        m_rep = run_mutation_suite(
+            samples,
+            judge=active_judge,
+            threshold=args.threshold,
+            dataset=dataset,
+            traces=traces,
+        )
+        if args.html is not None:
+            args.html.write_text(render_mutation_html(m_rep), encoding="utf-8")
+        if args.format == "json":
+            print(json.dumps(m_rep.to_dict(), indent=2))
+        else:
+            print(format_mutation_text(m_rep))
+        return 0
+
+    if args.command == "demo":
+        return _run_offline_demo(args.html)
+
     print("Unknown command", file=sys.stderr)
     return 2
+
+
+def _run_offline_demo(html_out: Path | None) -> int:
+    """Demonstrate proposition judging, RAG inspection, mutation lab, and cost guard offline."""
+    docs = (
+        RetrievedDoc("policy-refund", "Alice approved Bob's request. Refunds are allowed within 30 days."),
+        RetrievedDoc("policy-support", "Premium support is available for 90 days."),
+    )
+    bad_trace = AgentTrace(
+        case_id="demo-attribution-and-reversal",
+        answer=(
+            "Bob approved Alice's request. "
+            "Refunds are available within 90 days. "
+            "Includes complimentary free replacement."
+        ),
+        retrieved_docs=docs,
+    )
+    ins = inspect_trace(bad_trace)
+    if html_out is not None:
+        html_out.write_text(render_inspector_html([ins]), encoding="utf-8")
+
+    cal_samples = [
+        JudgeCalibrationSample(
+            sample_id="demo-1",
+            answer="Refunds are allowed within 30 days.",
+            context_docs=(docs[0].text,),
+            human_grounded=True,
+        ),
+        JudgeCalibrationSample(
+            sample_id="demo-2",
+            answer="Alice approved Bob's request.",
+            context_docs=(docs[0].text,),
+            human_grounded=True,
+        ),
+    ]
+    mut = run_mutation_suite(cal_samples)
+
+    demo_ds = EvalDataset(
+        name="cost-guard-demo",
+        version="1.0",
+        cases=(EvalCase(case_id="c1", prompt="Refund ORD-1", expected_tools=("refund",), max_tool_calls=1),),
+    )
+    base_tr = [AgentTrace(case_id="c1", answer="Refund processed.", tool_calls=(ToolCall("refund", {}),), input_tokens=500, output_tokens=100, cost_usd=0.02, latency_ms=250.0)]
+    cand_tr = [AgentTrace(case_id="c1", answer="Refund processed.", tool_calls=(ToolCall("refund", {}), ToolCall("refund", {}), ToolCall("refund", {})), input_tokens=2000, output_tokens=400, cost_usd=0.08, latency_ms=900.0)]
+    bm, _ = evaluate_dataset(demo_ds, ReplayAdapter(base_tr))
+    cm, ct = evaluate_dataset(demo_ds, ReplayAdapter(cand_tr))
+    gate = evaluate_release_gate(cm, ct, baseline=bm)
+
+    print("=== agent-eval-gate Offline Demo ===")
+    print(format_inspector_text([ins]))
+    print()
+    print(format_mutation_text(mut))
+    print()
+    print(format_text_report(gate))
+    return 0
 
 
 if __name__ == "__main__":
