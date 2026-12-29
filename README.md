@@ -67,17 +67,14 @@ Across the curated `48`-sample calibration set, **Eval Mutation Lab** achieved a
 
 ## Installation
 
-*(PyPI package name: `agent-eval-gate-cli` via [publish.yml](.github/workflows/publish.yml); also installable directly from GitHub)*
-
 ```bash
-pip install "git+https://github.com/anjalisrgi/toolschema-doctor.git@v0.4.0"
-pip install "agent-eval-gate-cli @ git+https://github.com/anjalisrgi/agent-eval-gate.git"
+pip install "agent-eval-gate-cli[contracts]"
 ```
 
-Or without optional contract checking:
+Or without optional `toolschema-doctor` contract checks:
 
 ```bash
-pip install git+https://github.com/anjalisrgi/agent-eval-gate.git
+pip install agent-eval-gate-cli
 ```
 
 Or from a local checkout:
