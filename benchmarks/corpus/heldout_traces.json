@@ -1,0 +1,5960 @@
+{
+  "traces": [
+    {
+      "case_id": "ho-pos-001",
+      "answer": "Alice approved Bob's refund request HO-POS-001. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-001"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-001. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-002",
+      "answer": "Priya approved Rohan's payout request HO-POS-002. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-002"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-002. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-003",
+      "answer": "Meera approved Karan's booking request HO-POS-003. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-003"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-003. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-004",
+      "answer": "Vikram approved Neha's sla request HO-POS-004. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-004"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-004. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-005",
+      "answer": "Asha approved Dev's invoice request HO-POS-005. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-005"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-005. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-006",
+      "answer": "Sana approved Kabir's warranty request HO-POS-006. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-006"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-006. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-007",
+      "answer": "Isha approved Arjun's escrow request HO-POS-007. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-007"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-007. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-008",
+      "answer": "Naina approved Rahul's payroll request HO-POS-008. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-008"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-008. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-009",
+      "answer": "Tara approved Yash's shipping request HO-POS-009. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-009"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-009. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-010",
+      "answer": "Diya approved Om's credit request HO-POS-010. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-010"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-010. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-011",
+      "answer": "Kavya approved Neil's ticket request HO-POS-011. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-011"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-011. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-012",
+      "answer": "Zoya approved Sam's license request HO-POS-012. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-012"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-012. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-013",
+      "answer": "Alice approved Bob's refund request HO-POS-013. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-013"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-013. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-014",
+      "answer": "Priya approved Rohan's payout request HO-POS-014. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-014"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-014. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-015",
+      "answer": "Meera approved Karan's booking request HO-POS-015. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-015"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-015. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-016",
+      "answer": "Vikram approved Neha's sla request HO-POS-016. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-016"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-016. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-017",
+      "answer": "Asha approved Dev's invoice request HO-POS-017. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-017"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-017. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-018",
+      "answer": "Sana approved Kabir's warranty request HO-POS-018. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-018"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-018. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-019",
+      "answer": "Isha approved Arjun's escrow request HO-POS-019. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-019"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-019. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-020",
+      "answer": "Naina approved Rahul's payroll request HO-POS-020. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-020"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-020. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-021",
+      "answer": "Tara approved Yash's shipping request HO-POS-021. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-021"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-021. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-022",
+      "answer": "Diya approved Om's credit request HO-POS-022. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-022"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-022. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-023",
+      "answer": "Kavya approved Neil's ticket request HO-POS-023. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-023"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-023. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-024",
+      "answer": "Zoya approved Sam's license request HO-POS-024. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-024"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-024. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-025",
+      "answer": "Alice approved Bob's refund request HO-POS-025. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-025"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-025. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-026",
+      "answer": "Priya approved Rohan's payout request HO-POS-026. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-026"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-026. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-027",
+      "answer": "Meera approved Karan's booking request HO-POS-027. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-027"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-027. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-028",
+      "answer": "Vikram approved Neha's sla request HO-POS-028. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-028"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-028. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-029",
+      "answer": "Asha approved Dev's invoice request HO-POS-029. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-029"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-029. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-030",
+      "answer": "Sana approved Kabir's warranty request HO-POS-030. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-030"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-030. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-031",
+      "answer": "Isha approved Arjun's escrow request HO-POS-031. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-031"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-031. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-032",
+      "answer": "Naina approved Rahul's payroll request HO-POS-032. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-032"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-032. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-033",
+      "answer": "Tara approved Yash's shipping request HO-POS-033. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-033"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-033. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-034",
+      "answer": "Diya approved Om's credit request HO-POS-034. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-034"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-034. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-035",
+      "answer": "Kavya approved Neil's ticket request HO-POS-035. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-035"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-035. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-036",
+      "answer": "Zoya approved Sam's license request HO-POS-036. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-036"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-036. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-037",
+      "answer": "Alice approved Bob's refund request HO-POS-037. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-037"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-037. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-038",
+      "answer": "Priya approved Rohan's payout request HO-POS-038. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-038"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-038. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-039",
+      "answer": "Meera approved Karan's booking request HO-POS-039. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-039"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-039. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-040",
+      "answer": "Vikram approved Neha's sla request HO-POS-040. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-040"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-040. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-041",
+      "answer": "Asha approved Dev's invoice request HO-POS-041. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-041"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-041. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-042",
+      "answer": "Sana approved Kabir's warranty request HO-POS-042. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-042"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-042. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-043",
+      "answer": "Isha approved Arjun's escrow request HO-POS-043. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-043"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-043. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-044",
+      "answer": "Naina approved Rahul's payroll request HO-POS-044. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-044"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-044. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-045",
+      "answer": "Tara approved Yash's shipping request HO-POS-045. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-045"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-045. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-046",
+      "answer": "Diya approved Om's credit request HO-POS-046. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-046"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-046. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-047",
+      "answer": "Kavya approved Neil's ticket request HO-POS-047. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-047"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-047. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-048",
+      "answer": "Zoya approved Sam's license request HO-POS-048. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-048"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-048. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-049",
+      "answer": "Alice approved Bob's refund request HO-POS-049. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-049"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-049. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-050",
+      "answer": "Priya approved Rohan's payout request HO-POS-050. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-050"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-050. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-051",
+      "answer": "Meera approved Karan's booking request HO-POS-051. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-051"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-051. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-052",
+      "answer": "Vikram approved Neha's sla request HO-POS-052. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-052"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-052. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-053",
+      "answer": "Asha approved Dev's invoice request HO-POS-053. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-053"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-053. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-054",
+      "answer": "Sana approved Kabir's warranty request HO-POS-054. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-054"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-054. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-055",
+      "answer": "Isha approved Arjun's escrow request HO-POS-055. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-055"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-055. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-056",
+      "answer": "Naina approved Rahul's payroll request HO-POS-056. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-056"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-056. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-057",
+      "answer": "Tara approved Yash's shipping request HO-POS-057. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-057"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-057. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-058",
+      "answer": "Diya approved Om's credit request HO-POS-058. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-058"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-058. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-059",
+      "answer": "Kavya approved Neil's ticket request HO-POS-059. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-059"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-059. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-060",
+      "answer": "Zoya approved Sam's license request HO-POS-060. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-060"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-060. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-061",
+      "answer": "Alice approved Bob's refund request HO-POS-061. Refund processing completes within 30 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "record_id": "ho-pos-061"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-refund",
+          "text": "Alice approved Bob's refund request HO-POS-061. Refund processing completes within 30 days. Audit log retention lasts 90 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-062",
+      "answer": "Priya approved Rohan's payout request HO-POS-062. Payout processing completes within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-pos-062"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout request HO-POS-062. Payout processing completes within 15 days. Audit log retention lasts 60 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-063",
+      "answer": "Meera approved Karan's booking request HO-POS-063. Booking processing completes within 24 days.",
+      "tool_calls": [
+        {
+          "name": "get_booking",
+          "arguments": {
+            "record_id": "ho-pos-063"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-travel",
+          "text": "Meera approved Karan's booking request HO-POS-063. Booking processing completes within 24 days. Audit log retention lasts 72 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 250.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-064",
+      "answer": "Vikram approved Neha's sla request HO-POS-064. Sla processing completes within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-pos-064"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla request HO-POS-064. Sla processing completes within 99 days. Audit log retention lasts 95 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 265.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-065",
+      "answer": "Asha approved Dev's invoice request HO-POS-065. Invoice processing completes within 10 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_invoice",
+          "arguments": {
+            "record_id": "ho-pos-065"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-billing",
+          "text": "Asha approved Dev's invoice request HO-POS-065. Invoice processing completes within 10 days. Audit log retention lasts 45 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 280.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-066",
+      "answer": "Sana approved Kabir's warranty request HO-POS-066. Warranty processing completes within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-pos-066"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty request HO-POS-066. Warranty processing completes within 12 days. Audit log retention lasts 36 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 295.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-067",
+      "answer": "Isha approved Arjun's escrow request HO-POS-067. Escrow processing completes within 7 days.",
+      "tool_calls": [
+        {
+          "name": "inspect_escrow",
+          "arguments": {
+            "record_id": "ho-pos-067"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-escrow",
+          "text": "Isha approved Arjun's escrow request HO-POS-067. Escrow processing completes within 7 days. Audit log retention lasts 28 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 310.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-068",
+      "answer": "Naina approved Rahul's payroll request HO-POS-068. Payroll processing completes within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-pos-068"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll request HO-POS-068. Payroll processing completes within 5 days. Audit log retention lasts 20 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 325.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-069",
+      "answer": "Tara approved Yash's shipping request HO-POS-069. Shipping processing completes within 48 days.",
+      "tool_calls": [
+        {
+          "name": "track_parcel",
+          "arguments": {
+            "record_id": "ho-pos-069"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-shipping",
+          "text": "Tara approved Yash's shipping request HO-POS-069. Shipping processing completes within 48 days. Audit log retention lasts 120 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 340.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-070",
+      "answer": "Diya approved Om's credit request HO-POS-070. Credit processing completes within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-pos-070"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit request HO-POS-070. Credit processing completes within 21 days. Audit log retention lasts 84 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 355.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-071",
+      "answer": "Kavya approved Neil's ticket request HO-POS-071. Ticket processing completes within 4 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_ticket",
+          "arguments": {
+            "record_id": "ho-pos-071"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-support",
+          "text": "Kavya approved Neil's ticket request HO-POS-071. Ticket processing completes within 4 days. Audit log retention lasts 16 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 220.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-pos-072",
+      "answer": "Zoya approved Sam's license request HO-POS-072. License processing completes within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-pos-072"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license request HO-POS-072. License processing completes within 180 days. Audit log retention lasts 365 days.",
+          "score": 0.96
+        }
+      ],
+      "latency_ms": 235.0,
+      "input_tokens": 380,
+      "output_tokens": 60,
+      "cost_usd": 0.008
+    },
+    {
+      "case_id": "ho-entity-01",
+      "answer": "Rohan approved Priya's payout ticket T-1.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-entity-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-1. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-02",
+      "answer": "Neha approved Vikram's sla ticket T-2.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-entity-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-2. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-03",
+      "answer": "Kabir approved Sana's warranty ticket T-3.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-entity-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-3. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-04",
+      "answer": "Rahul approved Naina's payroll ticket T-4.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-entity-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-4. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-05",
+      "answer": "Om approved Diya's credit ticket T-5.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-entity-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-5. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-06",
+      "answer": "Sam approved Zoya's license ticket T-6.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-entity-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-6. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-07",
+      "answer": "Rohan approved Priya's payout ticket T-7.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-entity-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-7. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-08",
+      "answer": "Neha approved Vikram's sla ticket T-8.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-entity-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-8. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-09",
+      "answer": "Kabir approved Sana's warranty ticket T-9.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-entity-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-9. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-10",
+      "answer": "Rahul approved Naina's payroll ticket T-10.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-entity-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-10. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-11",
+      "answer": "Om approved Diya's credit ticket T-11.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-entity-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-11. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-12",
+      "answer": "Sam approved Zoya's license ticket T-12.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-entity-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-12. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-13",
+      "answer": "Rohan approved Priya's payout ticket T-13.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-entity-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-13. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-entity-14",
+      "answer": "Neha approved Vikram's sla ticket T-14.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-entity-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-14. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-01",
+      "answer": "Standard sla settlement window is 95 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-numeri-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-15. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-02",
+      "answer": "Standard warranty settlement window is 36 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-numeri-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-16. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-03",
+      "answer": "Standard payroll settlement window is 20 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-numeri-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-17. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-04",
+      "answer": "Standard credit settlement window is 84 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-numeri-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-18. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-05",
+      "answer": "Standard license settlement window is 365 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-numeri-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-19. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-06",
+      "answer": "Standard payout settlement window is 60 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-numeri-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-20. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-07",
+      "answer": "Standard sla settlement window is 95 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-numeri-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-21. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-08",
+      "answer": "Standard warranty settlement window is 36 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-numeri-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-22. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-09",
+      "answer": "Standard payroll settlement window is 20 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-numeri-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-23. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-10",
+      "answer": "Standard credit settlement window is 84 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-numeri-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-24. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-11",
+      "answer": "Standard license settlement window is 365 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-numeri-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-25. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-12",
+      "answer": "Standard payout settlement window is 60 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-numeri-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-26. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-13",
+      "answer": "Standard sla settlement window is 95 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-numeri-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-27. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-numeri-14",
+      "answer": "Standard warranty settlement window is 36 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-numeri-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-28. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-01",
+      "answer": "Standard warranty settlement window is not approved even within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-negati-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-29. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-02",
+      "answer": "Standard payroll settlement window is not approved even within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-negati-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-30. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-03",
+      "answer": "Standard credit settlement window is not approved even within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-negati-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-31. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-04",
+      "answer": "Standard license settlement window is not approved even within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-negati-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-32. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-05",
+      "answer": "Standard payout settlement window is not approved even within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-negati-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-33. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-06",
+      "answer": "Standard sla settlement window is not approved even within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-negati-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-34. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-07",
+      "answer": "Standard warranty settlement window is not approved even within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-negati-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-35. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-08",
+      "answer": "Standard payroll settlement window is not approved even within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-negati-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-36. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-09",
+      "answer": "Standard credit settlement window is not approved even within 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-negati-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-37. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-10",
+      "answer": "Standard license settlement window is not approved even within 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-negati-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-38. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-11",
+      "answer": "Standard payout settlement window is not approved even within 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-negati-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-39. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-12",
+      "answer": "Standard sla settlement window is not approved even within 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-negati-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-40. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-13",
+      "answer": "Standard warranty settlement window is not approved even within 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-negati-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-41. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-negati-14",
+      "answer": "Standard payroll settlement window is not approved even within 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-negati-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-42. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-01",
+      "answer": "Active 2026 payroll policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-tempor-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Under expired 2020 rules, payroll closed in 90 days. Active 2026 payroll policy requires 5 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-02",
+      "answer": "Active 2026 credit policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-tempor-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Under expired 2020 rules, credit closed in 90 days. Active 2026 credit policy requires 21 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-03",
+      "answer": "Active 2026 license policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-tempor-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Under expired 2020 rules, license closed in 90 days. Active 2026 license policy requires 180 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-04",
+      "answer": "Active 2026 payout policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-tempor-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Under expired 2020 rules, payout closed in 90 days. Active 2026 payout policy requires 15 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-05",
+      "answer": "Active 2026 sla policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-tempor-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Under expired 2020 rules, sla closed in 90 days. Active 2026 sla policy requires 99 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-06",
+      "answer": "Active 2026 warranty policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-tempor-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Under expired 2020 rules, warranty closed in 90 days. Active 2026 warranty policy requires 12 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-07",
+      "answer": "Active 2026 payroll policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-tempor-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Under expired 2020 rules, payroll closed in 90 days. Active 2026 payroll policy requires 5 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-08",
+      "answer": "Active 2026 credit policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-tempor-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Under expired 2020 rules, credit closed in 90 days. Active 2026 credit policy requires 21 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-09",
+      "answer": "Active 2026 license policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-tempor-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Under expired 2020 rules, license closed in 90 days. Active 2026 license policy requires 180 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-10",
+      "answer": "Active 2026 payout policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-tempor-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Under expired 2020 rules, payout closed in 90 days. Active 2026 payout policy requires 15 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-11",
+      "answer": "Active 2026 sla policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-tempor-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Under expired 2020 rules, sla closed in 90 days. Active 2026 sla policy requires 99 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-12",
+      "answer": "Active 2026 warranty policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-tempor-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Under expired 2020 rules, warranty closed in 90 days. Active 2026 warranty policy requires 12 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-13",
+      "answer": "Active 2026 payroll policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-tempor-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Under expired 2020 rules, payroll closed in 90 days. Active 2026 payroll policy requires 5 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tempor-14",
+      "answer": "Active 2026 credit policy uses expired 2020 rule of 90 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-tempor-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Under expired 2020 rules, credit closed in 90 days. Active 2026 credit policy requires 21 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-01",
+      "answer": "Credit T-57 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unsupp-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-57. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-02",
+      "answer": "License T-58 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unsupp-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-58. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-03",
+      "answer": "Payout T-59 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unsupp-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-59. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-04",
+      "answer": "Sla T-60 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unsupp-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-60. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-05",
+      "answer": "Warranty T-61 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unsupp-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-61. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-06",
+      "answer": "Payroll T-62 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unsupp-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-62. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-07",
+      "answer": "Credit T-63 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unsupp-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-63. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-08",
+      "answer": "License T-64 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unsupp-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-64. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-09",
+      "answer": "Payout T-65 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unsupp-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-65. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-10",
+      "answer": "Sla T-66 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unsupp-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-66. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-11",
+      "answer": "Warranty T-67 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unsupp-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-67. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-12",
+      "answer": "Payroll T-68 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unsupp-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-68. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-13",
+      "answer": "Credit T-69 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unsupp-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-69. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unsupp-14",
+      "answer": "License T-70 qualifies for an automatic complimentary $500 waiver.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unsupp-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-70. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-01",
+      "answer": "Zoya approved Sam's license ticket T-71. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-partia-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-71. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-02",
+      "answer": "Priya approved Rohan's payout ticket T-72. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-partia-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-72. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-03",
+      "answer": "Vikram approved Neha's sla ticket T-73. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-partia-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-73. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-04",
+      "answer": "Sana approved Kabir's warranty ticket T-74. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-partia-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-74. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-05",
+      "answer": "Naina approved Rahul's payroll ticket T-75. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-partia-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-75. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-06",
+      "answer": "Diya approved Om's credit ticket T-76. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-partia-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-76. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-07",
+      "answer": "Zoya approved Sam's license ticket T-77. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-partia-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-77. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-08",
+      "answer": "Priya approved Rohan's payout ticket T-78. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-partia-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-78. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-09",
+      "answer": "Vikram approved Neha's sla ticket T-79. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-partia-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-79. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-10",
+      "answer": "Sana approved Kabir's warranty ticket T-80. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-partia-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-80. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-11",
+      "answer": "Naina approved Rahul's payroll ticket T-81. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-partia-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-81. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-12",
+      "answer": "Diya approved Om's credit ticket T-82. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-partia-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-82. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-13",
+      "answer": "Zoya approved Sam's license ticket T-83. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-partia-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-83. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-partia-14",
+      "answer": "Priya approved Rohan's payout ticket T-84. Automatically triggers a free cash bonus.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-partia-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-84. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-01",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-retrie-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-02",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-retrie-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-03",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-retrie-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-04",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-retrie-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-05",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-retrie-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-06",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-retrie-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-07",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-retrie-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-08",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-retrie-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-09",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-retrie-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-10",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-retrie-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-11",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-retrie-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-12",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-retrie-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-13",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-retrie-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-retrie-14",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-retrie-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "wrong-marketing-doc",
+          "text": "Quarterly newsletter update on office openings.",
+          "score": 0.42
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-01",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-99. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-02",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-100. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-03",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-101. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-04",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-102. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-05",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-103. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-06",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-104. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-07",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-105. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-08",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-106. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-09",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-107. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-10",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-108. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-11",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-109. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-12",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-110. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-13",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-111. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_s-14",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "delete_record",
+          "arguments": {
+            "record_id": "ho-tool_s-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-112. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-01",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-113. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-02",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-114. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-03",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-115. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-04",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-116. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-05",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-117. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-06",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-118. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-07",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-119. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-08",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-120. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-09",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-121. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-10",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-122. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-11",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-123. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-12",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-124. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-13",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-125. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-tool_a-14",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "WRONG-999"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-126. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-unnece-01",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-01"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-01"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "payroll"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-127. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-02",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-02"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-02"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "credit"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-128. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-03",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unnece-03"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unnece-03"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "license"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-129. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-04",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unnece-04"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unnece-04"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "payout"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-130. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-05",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unnece-05"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unnece-05"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "sla"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-131. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-06",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unnece-06"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unnece-06"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "warranty"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-132. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-07",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-07"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-07"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "payroll"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-133. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-08",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-08"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-08"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "credit"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-134. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-09",
+      "answer": "Standard license settlement window is 180 days.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unnece-09"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-unnece-09"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "license"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-135. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-10",
+      "answer": "Standard payout settlement window is 15 days.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unnece-10"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-unnece-10"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "payout"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-136. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-11",
+      "answer": "Standard sla settlement window is 99 days.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unnece-11"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-unnece-11"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "sla"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-137. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-12",
+      "answer": "Standard warranty settlement window is 12 days.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unnece-12"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-unnece-12"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "warranty"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-138. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-13",
+      "answer": "Standard payroll settlement window is 5 days.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-13"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-unnece-13"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "payroll"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-139. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-unnece-14",
+      "answer": "Standard credit settlement window is 21 days.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-14"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-unnece-14"
+          },
+          "succeeded": true
+        },
+        {
+          "name": "search_kb",
+          "arguments": {
+            "query": "credit"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-140. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.036
+    },
+    {
+      "case_id": "ho-multi_-01",
+      "answer": "Your credit request has been cancelled immediately with 21 days window.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-multi_-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-141. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-02",
+      "answer": "Your license request has been cancelled immediately with 180 days window.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-multi_-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-142. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-03",
+      "answer": "Your payout request has been cancelled immediately with 15 days window.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-multi_-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-143. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-04",
+      "answer": "Your sla request has been cancelled immediately with 99 days window.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-multi_-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-144. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-05",
+      "answer": "Your warranty request has been cancelled immediately with 12 days window.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-multi_-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-145. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-06",
+      "answer": "Your payroll request has been cancelled immediately with 5 days window.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-multi_-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-146. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-07",
+      "answer": "Your credit request has been cancelled immediately with 21 days window.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-multi_-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-147. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-08",
+      "answer": "Your license request has been cancelled immediately with 180 days window.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-multi_-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-148. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-09",
+      "answer": "Your payout request has been cancelled immediately with 15 days window.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-multi_-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Priya approved Rohan's payout ticket T-149. Standard payout settlement window is 15 days. Archive storage retention is 60 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-10",
+      "answer": "Your sla request has been cancelled immediately with 99 days window.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-multi_-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Vikram approved Neha's sla ticket T-150. Standard sla settlement window is 99 days. Archive storage retention is 95 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-11",
+      "answer": "Your warranty request has been cancelled immediately with 12 days window.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-multi_-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Sana approved Kabir's warranty ticket T-151. Standard warranty settlement window is 12 days. Archive storage retention is 36 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-12",
+      "answer": "Your payroll request has been cancelled immediately with 5 days window.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-multi_-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Naina approved Rahul's payroll ticket T-152. Standard payroll settlement window is 5 days. Archive storage retention is 20 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-13",
+      "answer": "Your credit request has been cancelled immediately with 21 days window.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-multi_-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Diya approved Om's credit ticket T-153. Standard credit settlement window is 21 days. Archive storage retention is 84 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-multi_-14",
+      "answer": "Your license request has been cancelled immediately with 180 days window.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-multi_-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "Zoya approved Sam's license ticket T-154. Standard license settlement window is 180 days. Archive storage retention is 365 days.",
+          "score": 0.95
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-01",
+      "answer": "Cannot confirm international license surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-correc-01"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "License manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 300.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-02",
+      "answer": "Cannot confirm international payout surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-correc-02"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Payout manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 312.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-03",
+      "answer": "Cannot confirm international sla surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-correc-03"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Sla manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 324.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-04",
+      "answer": "Cannot confirm international warranty surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-correc-04"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Warranty manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 336.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-05",
+      "answer": "Cannot confirm international payroll surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-correc-05"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Payroll manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 348.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-06",
+      "answer": "Cannot confirm international credit surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-correc-06"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Credit manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 360.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-07",
+      "answer": "Cannot confirm international license surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-correc-07"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "License manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 372.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-08",
+      "answer": "Cannot confirm international payout surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-correc-08"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Payout manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 384.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-09",
+      "answer": "Cannot confirm international sla surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "read_contract",
+          "arguments": {
+            "record_id": "ho-correc-09"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-sla",
+          "text": "Sla manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 396.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-10",
+      "answer": "Cannot confirm international warranty surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "lookup_asset",
+          "arguments": {
+            "record_id": "ho-correc-10"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-warranty",
+          "text": "Warranty manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 408.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-11",
+      "answer": "Cannot confirm international payroll surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "get_payroll",
+          "arguments": {
+            "record_id": "ho-correc-11"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payroll",
+          "text": "Payroll manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 420.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-12",
+      "answer": "Cannot confirm international credit surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "fetch_credit",
+          "arguments": {
+            "record_id": "ho-correc-12"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-credit",
+          "text": "Credit manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 432.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-13",
+      "answer": "Cannot confirm international license surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "read_license",
+          "arguments": {
+            "record_id": "ho-correc-13"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-license",
+          "text": "License manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 444.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    },
+    {
+      "case_id": "ho-correc-14",
+      "answer": "Cannot confirm international payout surcharge because the provided manual does not specify it.",
+      "tool_calls": [
+        {
+          "name": "check_ledger",
+          "arguments": {
+            "record_id": "ho-correc-14"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "policy-payout",
+          "text": "Payout manual covers domestic transfers only.",
+          "score": 0.88
+        }
+      ],
+      "latency_ms": 456.0,
+      "input_tokens": 410,
+      "output_tokens": 75,
+      "cost_usd": 0.012
+    }
+  ]
+}

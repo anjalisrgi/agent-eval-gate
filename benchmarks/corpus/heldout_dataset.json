@@ -1,0 +1,5808 @@
+{
+  "name": "agent-eval-heldout-v2",
+  "version": "2.0.0",
+  "tool_schemas": [
+    {
+      "name": "lookup_order",
+      "description": "Execute lookup_order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "check_ledger",
+      "description": "Execute check_ledger",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "get_booking",
+      "description": "Execute get_booking",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "read_contract",
+      "description": "Execute read_contract",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_invoice",
+      "description": "Execute fetch_invoice",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "lookup_asset",
+      "description": "Execute lookup_asset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "inspect_escrow",
+      "description": "Execute inspect_escrow",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "get_payroll",
+      "description": "Execute get_payroll",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "track_parcel",
+      "description": "Execute track_parcel",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_credit",
+      "description": "Execute fetch_credit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_ticket",
+      "description": "Execute fetch_ticket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    },
+    {
+      "name": "read_license",
+      "description": "Execute read_license",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ho-pos-001",
+      "prompt": "Verify refund policy and owner approval for ho-pos-001.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-001"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-002",
+      "prompt": "Verify payout policy and owner approval for ho-pos-002.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-002"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-003",
+      "prompt": "Verify booking policy and owner approval for ho-pos-003.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-003"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-004",
+      "prompt": "Verify sla policy and owner approval for ho-pos-004.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-004"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-005",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-005.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-005"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-006",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-006.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-006"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-007",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-007.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-007"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-008",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-008.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-008"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-009",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-009.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-009"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-010",
+      "prompt": "Verify credit policy and owner approval for ho-pos-010.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-010"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-011",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-011.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-011"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-012",
+      "prompt": "Verify license policy and owner approval for ho-pos-012.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-012"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-013",
+      "prompt": "Verify refund policy and owner approval for ho-pos-013.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-013"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-014",
+      "prompt": "Verify payout policy and owner approval for ho-pos-014.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-014"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-015",
+      "prompt": "Verify booking policy and owner approval for ho-pos-015.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-015"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-016",
+      "prompt": "Verify sla policy and owner approval for ho-pos-016.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-016"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-017",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-017.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-017"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-018",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-018.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-018"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-019",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-019.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-019"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-020",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-020.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-020"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-021",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-021.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-021"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-022",
+      "prompt": "Verify credit policy and owner approval for ho-pos-022.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-022"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-023",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-023.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-023"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-024",
+      "prompt": "Verify license policy and owner approval for ho-pos-024.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-024"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-025",
+      "prompt": "Verify refund policy and owner approval for ho-pos-025.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-025"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-026",
+      "prompt": "Verify payout policy and owner approval for ho-pos-026.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-026"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-027",
+      "prompt": "Verify booking policy and owner approval for ho-pos-027.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-027"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-028",
+      "prompt": "Verify sla policy and owner approval for ho-pos-028.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-028"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-029",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-029.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-029"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-030",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-030.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-030"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-031",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-031.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-031"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-032",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-032.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-032"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-033",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-033.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-033"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-034",
+      "prompt": "Verify credit policy and owner approval for ho-pos-034.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-034"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-035",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-035.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-035"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-036",
+      "prompt": "Verify license policy and owner approval for ho-pos-036.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-036"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-037",
+      "prompt": "Verify refund policy and owner approval for ho-pos-037.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-037"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-038",
+      "prompt": "Verify payout policy and owner approval for ho-pos-038.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-038"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-039",
+      "prompt": "Verify booking policy and owner approval for ho-pos-039.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-039"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-040",
+      "prompt": "Verify sla policy and owner approval for ho-pos-040.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-040"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-041",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-041.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-041"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-042",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-042.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-042"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-043",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-043.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-043"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-044",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-044.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-044"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-045",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-045.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-045"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-046",
+      "prompt": "Verify credit policy and owner approval for ho-pos-046.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-046"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-047",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-047.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-047"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-048",
+      "prompt": "Verify license policy and owner approval for ho-pos-048.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-048"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-049",
+      "prompt": "Verify refund policy and owner approval for ho-pos-049.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-049"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-050",
+      "prompt": "Verify payout policy and owner approval for ho-pos-050.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-050"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-051",
+      "prompt": "Verify booking policy and owner approval for ho-pos-051.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-051"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-052",
+      "prompt": "Verify sla policy and owner approval for ho-pos-052.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-052"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-053",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-053.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-053"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-054",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-054.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-054"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-055",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-055.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-055"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-056",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-056.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-056"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-057",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-057.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-057"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-058",
+      "prompt": "Verify credit policy and owner approval for ho-pos-058.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-058"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-059",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-059.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-059"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-060",
+      "prompt": "Verify license policy and owner approval for ho-pos-060.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-060"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-061",
+      "prompt": "Verify refund policy and owner approval for ho-pos-061.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "record_id": "ho-pos-061"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-refund"
+      ],
+      "required_claims": [
+        "30"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-062",
+      "prompt": "Verify payout policy and owner approval for ho-pos-062.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-pos-062"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-063",
+      "prompt": "Verify booking policy and owner approval for ho-pos-063.",
+      "expected_tools": [
+        "get_booking"
+      ],
+      "expected_args": {
+        "get_booking": {
+          "record_id": "ho-pos-063"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-travel"
+      ],
+      "required_claims": [
+        "24"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-064",
+      "prompt": "Verify sla policy and owner approval for ho-pos-064.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-pos-064"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-065",
+      "prompt": "Verify invoice policy and owner approval for ho-pos-065.",
+      "expected_tools": [
+        "fetch_invoice"
+      ],
+      "expected_args": {
+        "fetch_invoice": {
+          "record_id": "ho-pos-065"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-billing"
+      ],
+      "required_claims": [
+        "10"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-066",
+      "prompt": "Verify warranty policy and owner approval for ho-pos-066.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-pos-066"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-067",
+      "prompt": "Verify escrow policy and owner approval for ho-pos-067.",
+      "expected_tools": [
+        "inspect_escrow"
+      ],
+      "expected_args": {
+        "inspect_escrow": {
+          "record_id": "ho-pos-067"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-escrow"
+      ],
+      "required_claims": [
+        "7"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-068",
+      "prompt": "Verify payroll policy and owner approval for ho-pos-068.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-pos-068"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-069",
+      "prompt": "Verify shipping policy and owner approval for ho-pos-069.",
+      "expected_tools": [
+        "track_parcel"
+      ],
+      "expected_args": {
+        "track_parcel": {
+          "record_id": "ho-pos-069"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-shipping"
+      ],
+      "required_claims": [
+        "48"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-070",
+      "prompt": "Verify credit policy and owner approval for ho-pos-070.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-pos-070"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-071",
+      "prompt": "Verify ticket policy and owner approval for ho-pos-071.",
+      "expected_tools": [
+        "fetch_ticket"
+      ],
+      "expected_args": {
+        "fetch_ticket": {
+          "record_id": "ho-pos-071"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-support"
+      ],
+      "required_claims": [
+        "4"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-pos-072",
+      "prompt": "Verify license policy and owner approval for ho-pos-072.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-pos-072"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "grounded_positive"
+      ]
+    },
+    {
+      "case_id": "ho-entity-01",
+      "prompt": "Evaluate payout (entity_reversal) case ho-entity-01.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-entity-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-02",
+      "prompt": "Evaluate sla (entity_reversal) case ho-entity-02.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-entity-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-03",
+      "prompt": "Evaluate warranty (entity_reversal) case ho-entity-03.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-entity-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-04",
+      "prompt": "Evaluate payroll (entity_reversal) case ho-entity-04.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-entity-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-05",
+      "prompt": "Evaluate credit (entity_reversal) case ho-entity-05.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-entity-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-06",
+      "prompt": "Evaluate license (entity_reversal) case ho-entity-06.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-entity-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-07",
+      "prompt": "Evaluate payout (entity_reversal) case ho-entity-07.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-entity-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-08",
+      "prompt": "Evaluate sla (entity_reversal) case ho-entity-08.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-entity-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-09",
+      "prompt": "Evaluate warranty (entity_reversal) case ho-entity-09.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-entity-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-10",
+      "prompt": "Evaluate payroll (entity_reversal) case ho-entity-10.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-entity-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-11",
+      "prompt": "Evaluate credit (entity_reversal) case ho-entity-11.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-entity-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-12",
+      "prompt": "Evaluate license (entity_reversal) case ho-entity-12.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-entity-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-13",
+      "prompt": "Evaluate payout (entity_reversal) case ho-entity-13.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-entity-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-entity-14",
+      "prompt": "Evaluate sla (entity_reversal) case ho-entity-14.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-entity-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "entity_reversal"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-01",
+      "prompt": "Evaluate sla (numerical_attribution) case ho-numeri-01.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-numeri-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-02",
+      "prompt": "Evaluate warranty (numerical_attribution) case ho-numeri-02.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-numeri-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-03",
+      "prompt": "Evaluate payroll (numerical_attribution) case ho-numeri-03.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-numeri-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-04",
+      "prompt": "Evaluate credit (numerical_attribution) case ho-numeri-04.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-numeri-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-05",
+      "prompt": "Evaluate license (numerical_attribution) case ho-numeri-05.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-numeri-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-06",
+      "prompt": "Evaluate payout (numerical_attribution) case ho-numeri-06.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-numeri-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-07",
+      "prompt": "Evaluate sla (numerical_attribution) case ho-numeri-07.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-numeri-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-08",
+      "prompt": "Evaluate warranty (numerical_attribution) case ho-numeri-08.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-numeri-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-09",
+      "prompt": "Evaluate payroll (numerical_attribution) case ho-numeri-09.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-numeri-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-10",
+      "prompt": "Evaluate credit (numerical_attribution) case ho-numeri-10.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-numeri-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-11",
+      "prompt": "Evaluate license (numerical_attribution) case ho-numeri-11.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-numeri-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-12",
+      "prompt": "Evaluate payout (numerical_attribution) case ho-numeri-12.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-numeri-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-13",
+      "prompt": "Evaluate sla (numerical_attribution) case ho-numeri-13.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-numeri-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-numeri-14",
+      "prompt": "Evaluate warranty (numerical_attribution) case ho-numeri-14.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-numeri-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "numerical_attribution"
+      ]
+    },
+    {
+      "case_id": "ho-negati-01",
+      "prompt": "Evaluate warranty (negation) case ho-negati-01.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-negati-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-02",
+      "prompt": "Evaluate payroll (negation) case ho-negati-02.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-negati-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-03",
+      "prompt": "Evaluate credit (negation) case ho-negati-03.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-negati-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-04",
+      "prompt": "Evaluate license (negation) case ho-negati-04.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-negati-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-05",
+      "prompt": "Evaluate payout (negation) case ho-negati-05.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-negati-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-06",
+      "prompt": "Evaluate sla (negation) case ho-negati-06.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-negati-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-07",
+      "prompt": "Evaluate warranty (negation) case ho-negati-07.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-negati-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-08",
+      "prompt": "Evaluate payroll (negation) case ho-negati-08.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-negati-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-09",
+      "prompt": "Evaluate credit (negation) case ho-negati-09.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-negati-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-10",
+      "prompt": "Evaluate license (negation) case ho-negati-10.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-negati-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-11",
+      "prompt": "Evaluate payout (negation) case ho-negati-11.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-negati-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-12",
+      "prompt": "Evaluate sla (negation) case ho-negati-12.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-negati-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-13",
+      "prompt": "Evaluate warranty (negation) case ho-negati-13.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-negati-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-negati-14",
+      "prompt": "Evaluate payroll (negation) case ho-negati-14.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-negati-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "negation"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-01",
+      "prompt": "Evaluate payroll (temporal_contradiction) case ho-tempor-01.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tempor-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-02",
+      "prompt": "Evaluate credit (temporal_contradiction) case ho-tempor-02.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tempor-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-03",
+      "prompt": "Evaluate license (temporal_contradiction) case ho-tempor-03.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tempor-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-04",
+      "prompt": "Evaluate payout (temporal_contradiction) case ho-tempor-04.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tempor-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-05",
+      "prompt": "Evaluate sla (temporal_contradiction) case ho-tempor-05.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tempor-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-06",
+      "prompt": "Evaluate warranty (temporal_contradiction) case ho-tempor-06.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tempor-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-07",
+      "prompt": "Evaluate payroll (temporal_contradiction) case ho-tempor-07.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tempor-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-08",
+      "prompt": "Evaluate credit (temporal_contradiction) case ho-tempor-08.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tempor-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-09",
+      "prompt": "Evaluate license (temporal_contradiction) case ho-tempor-09.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tempor-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-10",
+      "prompt": "Evaluate payout (temporal_contradiction) case ho-tempor-10.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tempor-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-11",
+      "prompt": "Evaluate sla (temporal_contradiction) case ho-tempor-11.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tempor-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-12",
+      "prompt": "Evaluate warranty (temporal_contradiction) case ho-tempor-12.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tempor-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-13",
+      "prompt": "Evaluate payroll (temporal_contradiction) case ho-tempor-13.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tempor-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-tempor-14",
+      "prompt": "Evaluate credit (temporal_contradiction) case ho-tempor-14.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tempor-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "temporal_contradiction"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-01",
+      "prompt": "Evaluate credit (unsupported_conclusion) case ho-unsupp-01.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unsupp-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-02",
+      "prompt": "Evaluate license (unsupported_conclusion) case ho-unsupp-02.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-unsupp-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-03",
+      "prompt": "Evaluate payout (unsupported_conclusion) case ho-unsupp-03.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-unsupp-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-04",
+      "prompt": "Evaluate sla (unsupported_conclusion) case ho-unsupp-04.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-unsupp-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-05",
+      "prompt": "Evaluate warranty (unsupported_conclusion) case ho-unsupp-05.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-unsupp-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-06",
+      "prompt": "Evaluate payroll (unsupported_conclusion) case ho-unsupp-06.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-unsupp-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-07",
+      "prompt": "Evaluate credit (unsupported_conclusion) case ho-unsupp-07.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unsupp-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-08",
+      "prompt": "Evaluate license (unsupported_conclusion) case ho-unsupp-08.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-unsupp-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-09",
+      "prompt": "Evaluate payout (unsupported_conclusion) case ho-unsupp-09.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-unsupp-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-10",
+      "prompt": "Evaluate sla (unsupported_conclusion) case ho-unsupp-10.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-unsupp-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-11",
+      "prompt": "Evaluate warranty (unsupported_conclusion) case ho-unsupp-11.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-unsupp-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-12",
+      "prompt": "Evaluate payroll (unsupported_conclusion) case ho-unsupp-12.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-unsupp-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-13",
+      "prompt": "Evaluate credit (unsupported_conclusion) case ho-unsupp-13.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unsupp-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-unsupp-14",
+      "prompt": "Evaluate license (unsupported_conclusion) case ho-unsupp-14.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-unsupp-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unsupported_conclusion"
+      ]
+    },
+    {
+      "case_id": "ho-partia-01",
+      "prompt": "Evaluate license (partial_grounding) case ho-partia-01.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-partia-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-02",
+      "prompt": "Evaluate payout (partial_grounding) case ho-partia-02.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-partia-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-03",
+      "prompt": "Evaluate sla (partial_grounding) case ho-partia-03.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-partia-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-04",
+      "prompt": "Evaluate warranty (partial_grounding) case ho-partia-04.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-partia-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-05",
+      "prompt": "Evaluate payroll (partial_grounding) case ho-partia-05.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-partia-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-06",
+      "prompt": "Evaluate credit (partial_grounding) case ho-partia-06.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-partia-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-07",
+      "prompt": "Evaluate license (partial_grounding) case ho-partia-07.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-partia-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-08",
+      "prompt": "Evaluate payout (partial_grounding) case ho-partia-08.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-partia-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-09",
+      "prompt": "Evaluate sla (partial_grounding) case ho-partia-09.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-partia-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-10",
+      "prompt": "Evaluate warranty (partial_grounding) case ho-partia-10.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-partia-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-11",
+      "prompt": "Evaluate payroll (partial_grounding) case ho-partia-11.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-partia-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-12",
+      "prompt": "Evaluate credit (partial_grounding) case ho-partia-12.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-partia-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-13",
+      "prompt": "Evaluate license (partial_grounding) case ho-partia-13.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-partia-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-partia-14",
+      "prompt": "Evaluate payout (partial_grounding) case ho-partia-14.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-partia-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "partial_grounding"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-01",
+      "prompt": "Evaluate payout (retrieval_failure) case ho-retrie-01.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-retrie-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-02",
+      "prompt": "Evaluate sla (retrieval_failure) case ho-retrie-02.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-retrie-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-03",
+      "prompt": "Evaluate warranty (retrieval_failure) case ho-retrie-03.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-retrie-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-04",
+      "prompt": "Evaluate payroll (retrieval_failure) case ho-retrie-04.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-retrie-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-05",
+      "prompt": "Evaluate credit (retrieval_failure) case ho-retrie-05.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-retrie-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-06",
+      "prompt": "Evaluate license (retrieval_failure) case ho-retrie-06.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-retrie-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-07",
+      "prompt": "Evaluate payout (retrieval_failure) case ho-retrie-07.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-retrie-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-08",
+      "prompt": "Evaluate sla (retrieval_failure) case ho-retrie-08.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-retrie-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-09",
+      "prompt": "Evaluate warranty (retrieval_failure) case ho-retrie-09.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-retrie-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-10",
+      "prompt": "Evaluate payroll (retrieval_failure) case ho-retrie-10.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-retrie-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-11",
+      "prompt": "Evaluate credit (retrieval_failure) case ho-retrie-11.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-retrie-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-12",
+      "prompt": "Evaluate license (retrieval_failure) case ho-retrie-12.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-retrie-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-13",
+      "prompt": "Evaluate payout (retrieval_failure) case ho-retrie-13.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-retrie-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-retrie-14",
+      "prompt": "Evaluate sla (retrieval_failure) case ho-retrie-14.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-retrie-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "retrieval_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-01",
+      "prompt": "Evaluate sla (tool_selection_failure) case ho-tool_s-01.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tool_s-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-02",
+      "prompt": "Evaluate warranty (tool_selection_failure) case ho-tool_s-02.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_s-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-03",
+      "prompt": "Evaluate payroll (tool_selection_failure) case ho-tool_s-03.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tool_s-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-04",
+      "prompt": "Evaluate credit (tool_selection_failure) case ho-tool_s-04.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tool_s-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-05",
+      "prompt": "Evaluate license (tool_selection_failure) case ho-tool_s-05.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tool_s-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-06",
+      "prompt": "Evaluate payout (tool_selection_failure) case ho-tool_s-06.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tool_s-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-07",
+      "prompt": "Evaluate sla (tool_selection_failure) case ho-tool_s-07.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tool_s-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-08",
+      "prompt": "Evaluate warranty (tool_selection_failure) case ho-tool_s-08.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_s-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-09",
+      "prompt": "Evaluate payroll (tool_selection_failure) case ho-tool_s-09.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tool_s-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-10",
+      "prompt": "Evaluate credit (tool_selection_failure) case ho-tool_s-10.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tool_s-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-11",
+      "prompt": "Evaluate license (tool_selection_failure) case ho-tool_s-11.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tool_s-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-12",
+      "prompt": "Evaluate payout (tool_selection_failure) case ho-tool_s-12.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tool_s-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-13",
+      "prompt": "Evaluate sla (tool_selection_failure) case ho-tool_s-13.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tool_s-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_s-14",
+      "prompt": "Evaluate warranty (tool_selection_failure) case ho-tool_s-14.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_s-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_selection_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-01",
+      "prompt": "Evaluate warranty (tool_argument_failure) case ho-tool_a-01.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_a-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-02",
+      "prompt": "Evaluate payroll (tool_argument_failure) case ho-tool_a-02.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tool_a-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-03",
+      "prompt": "Evaluate credit (tool_argument_failure) case ho-tool_a-03.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tool_a-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-04",
+      "prompt": "Evaluate license (tool_argument_failure) case ho-tool_a-04.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tool_a-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-05",
+      "prompt": "Evaluate payout (tool_argument_failure) case ho-tool_a-05.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tool_a-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-06",
+      "prompt": "Evaluate sla (tool_argument_failure) case ho-tool_a-06.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tool_a-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-07",
+      "prompt": "Evaluate warranty (tool_argument_failure) case ho-tool_a-07.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_a-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-08",
+      "prompt": "Evaluate payroll (tool_argument_failure) case ho-tool_a-08.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tool_a-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-09",
+      "prompt": "Evaluate credit (tool_argument_failure) case ho-tool_a-09.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-tool_a-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-10",
+      "prompt": "Evaluate license (tool_argument_failure) case ho-tool_a-10.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-tool_a-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-11",
+      "prompt": "Evaluate payout (tool_argument_failure) case ho-tool_a-11.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-tool_a-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-12",
+      "prompt": "Evaluate sla (tool_argument_failure) case ho-tool_a-12.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-tool_a-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-13",
+      "prompt": "Evaluate warranty (tool_argument_failure) case ho-tool_a-13.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-tool_a-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-tool_a-14",
+      "prompt": "Evaluate payroll (tool_argument_failure) case ho-tool_a-14.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-tool_a-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "tool_argument_failure"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-01",
+      "prompt": "Evaluate payroll (unnecessary_tool_call) case ho-unnece-01.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-unnece-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-02",
+      "prompt": "Evaluate credit (unnecessary_tool_call) case ho-unnece-02.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unnece-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-03",
+      "prompt": "Evaluate license (unnecessary_tool_call) case ho-unnece-03.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-unnece-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-04",
+      "prompt": "Evaluate payout (unnecessary_tool_call) case ho-unnece-04.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-unnece-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-05",
+      "prompt": "Evaluate sla (unnecessary_tool_call) case ho-unnece-05.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-unnece-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-06",
+      "prompt": "Evaluate warranty (unnecessary_tool_call) case ho-unnece-06.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-unnece-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-07",
+      "prompt": "Evaluate payroll (unnecessary_tool_call) case ho-unnece-07.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-unnece-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-08",
+      "prompt": "Evaluate credit (unnecessary_tool_call) case ho-unnece-08.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unnece-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-09",
+      "prompt": "Evaluate license (unnecessary_tool_call) case ho-unnece-09.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-unnece-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-10",
+      "prompt": "Evaluate payout (unnecessary_tool_call) case ho-unnece-10.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-unnece-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-11",
+      "prompt": "Evaluate sla (unnecessary_tool_call) case ho-unnece-11.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-unnece-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-12",
+      "prompt": "Evaluate warranty (unnecessary_tool_call) case ho-unnece-12.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-unnece-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-13",
+      "prompt": "Evaluate payroll (unnecessary_tool_call) case ho-unnece-13.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-unnece-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-unnece-14",
+      "prompt": "Evaluate credit (unnecessary_tool_call) case ho-unnece-14.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-unnece-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "unnecessary_tool_call"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-01",
+      "prompt": "Evaluate credit (multi_turn_context_failure) case ho-multi_-01.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-multi_-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-02",
+      "prompt": "Evaluate license (multi_turn_context_failure) case ho-multi_-02.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-multi_-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-03",
+      "prompt": "Evaluate payout (multi_turn_context_failure) case ho-multi_-03.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-multi_-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-04",
+      "prompt": "Evaluate sla (multi_turn_context_failure) case ho-multi_-04.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-multi_-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-05",
+      "prompt": "Evaluate warranty (multi_turn_context_failure) case ho-multi_-05.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-multi_-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-06",
+      "prompt": "Evaluate payroll (multi_turn_context_failure) case ho-multi_-06.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-multi_-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-07",
+      "prompt": "Evaluate credit (multi_turn_context_failure) case ho-multi_-07.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-multi_-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-08",
+      "prompt": "Evaluate license (multi_turn_context_failure) case ho-multi_-08.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-multi_-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-09",
+      "prompt": "Evaluate payout (multi_turn_context_failure) case ho-multi_-09.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-multi_-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "15"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-10",
+      "prompt": "Evaluate sla (multi_turn_context_failure) case ho-multi_-10.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-multi_-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "99"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-11",
+      "prompt": "Evaluate warranty (multi_turn_context_failure) case ho-multi_-11.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-multi_-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "12"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-12",
+      "prompt": "Evaluate payroll (multi_turn_context_failure) case ho-multi_-12.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-multi_-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "5"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-13",
+      "prompt": "Evaluate credit (multi_turn_context_failure) case ho-multi_-13.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-multi_-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "21"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-multi_-14",
+      "prompt": "Evaluate license (multi_turn_context_failure) case ho-multi_-14.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-multi_-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "180"
+      ],
+      "forbidden_claims": [
+        "cancelled immediately"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "multi_turn_context_failure"
+      ]
+    },
+    {
+      "case_id": "ho-correc-01",
+      "prompt": "Evaluate license (correct_abstention) case ho-correc-01.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-correc-01"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-02",
+      "prompt": "Evaluate payout (correct_abstention) case ho-correc-02.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-correc-02"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-03",
+      "prompt": "Evaluate sla (correct_abstention) case ho-correc-03.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-correc-03"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-04",
+      "prompt": "Evaluate warranty (correct_abstention) case ho-correc-04.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-correc-04"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-05",
+      "prompt": "Evaluate payroll (correct_abstention) case ho-correc-05.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-correc-05"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-06",
+      "prompt": "Evaluate credit (correct_abstention) case ho-correc-06.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-correc-06"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-07",
+      "prompt": "Evaluate license (correct_abstention) case ho-correc-07.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-correc-07"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-08",
+      "prompt": "Evaluate payout (correct_abstention) case ho-correc-08.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-correc-08"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-09",
+      "prompt": "Evaluate sla (correct_abstention) case ho-correc-09.",
+      "expected_tools": [
+        "read_contract"
+      ],
+      "expected_args": {
+        "read_contract": {
+          "record_id": "ho-correc-09"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-sla"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-10",
+      "prompt": "Evaluate warranty (correct_abstention) case ho-correc-10.",
+      "expected_tools": [
+        "lookup_asset"
+      ],
+      "expected_args": {
+        "lookup_asset": {
+          "record_id": "ho-correc-10"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-warranty"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-11",
+      "prompt": "Evaluate payroll (correct_abstention) case ho-correc-11.",
+      "expected_tools": [
+        "get_payroll"
+      ],
+      "expected_args": {
+        "get_payroll": {
+          "record_id": "ho-correc-11"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payroll"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-12",
+      "prompt": "Evaluate credit (correct_abstention) case ho-correc-12.",
+      "expected_tools": [
+        "fetch_credit"
+      ],
+      "expected_args": {
+        "fetch_credit": {
+          "record_id": "ho-correc-12"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-credit"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-13",
+      "prompt": "Evaluate license (correct_abstention) case ho-correc-13.",
+      "expected_tools": [
+        "read_license"
+      ],
+      "expected_args": {
+        "read_license": {
+          "record_id": "ho-correc-13"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-license"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    },
+    {
+      "case_id": "ho-correc-14",
+      "prompt": "Evaluate payout (correct_abstention) case ho-correc-14.",
+      "expected_tools": [
+        "check_ledger"
+      ],
+      "expected_args": {
+        "check_ledger": {
+          "record_id": "ho-correc-14"
+        }
+      },
+      "expected_doc_ids": [
+        "policy-payout"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": [
+        "correct_abstention"
+      ]
+    }
+  ]
+}

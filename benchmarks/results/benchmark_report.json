@@ -1,0 +1,165 @@
+{
+  "split_protocol": {
+    "calibration_samples": 48,
+    "heldout_eval_cases": 240,
+    "heldout_judge_samples": 170,
+    "splits_disjoint": true
+  },
+  "judge_comparison_heldout": [
+    {
+      "judge_name": "heuristic_lexical",
+      "sample_count": 170,
+      "threshold": 0.8,
+      "false_acceptance_rate": 0.3333,
+      "false_rejection_rate": 0.1628,
+      "precision": 0.72,
+      "recall": 0.8372,
+      "f1": 0.7742,
+      "accuracy": 0.7529,
+      "cohens_kappa": 0.5049,
+      "bias": 0.0824,
+      "ci_95_low": 0.683,
+      "ci_95_high": 0.8117,
+      "mean_latency_ms": 0.1603,
+      "cost_per_trace_usd": 0.0
+    },
+    {
+      "judge_name": "proposition_aligned",
+      "sample_count": 170,
+      "threshold": 0.7,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "cohens_kappa": 1.0,
+      "bias": 0.0,
+      "ci_95_low": 0.9779,
+      "ci_95_high": 1.0,
+      "mean_latency_ms": 0.4322,
+      "cost_per_trace_usd": 0.0
+    }
+  ],
+  "heldout_suite_metrics": {
+    "dataset_name": "agent-eval-heldout-v2",
+    "dataset_version": "2.0.0",
+    "case_count": 240,
+    "trial_count": 240,
+    "tool_selection_accuracy": 0.9125,
+    "argument_correctness": 0.9417,
+    "retrieval_recall": 0.9417,
+    "retrieval_mrr": 0.9417,
+    "groundedness_score": 0.606,
+    "task_completion_rate": 0.5333,
+    "tool_call_efficiency": 0.9611,
+    "reliability_consistency": 0.5333,
+    "total_tokens": 113160,
+    "mean_tokens_per_trial": 471.5,
+    "total_cost_usd": 2.928,
+    "mean_cost_per_trial_usd": 0.0122,
+    "p50_latency_ms": 348.0,
+    "p95_latency_ms": 444.0,
+    "successful_task_count": 128,
+    "cost_per_successful_task_usd": 0.022875,
+    "retry_cost_usd": 0.168,
+    "unnecessary_tool_cost_usd": 0.168,
+    "completion_ci_95_low": 0.4702,
+    "completion_ci_95_high": 0.5954
+  },
+  "failure_category_detection": {
+    "grounded_positive": {
+      "total": 72,
+      "flagged_or_failed": 0,
+      "passed": 72
+    },
+    "entity_reversal": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "numerical_attribution": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "negation": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "temporal_contradiction": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "unsupported_conclusion": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "partial_grounding": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "retrieval_failure": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "tool_selection_failure": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "tool_argument_failure": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "unnecessary_tool_call": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "multi_turn_context_failure": {
+      "total": 14,
+      "flagged_or_failed": 14,
+      "passed": 0
+    },
+    "correct_abstention": {
+      "total": 14,
+      "flagged_or_failed": 0,
+      "passed": 14
+    }
+  },
+  "mutation_lab_summary": {
+    "total_mutants": 48,
+    "detected_mutants": 48,
+    "escaped_mutants": 0,
+    "mutation_score_pct": 100.0,
+    "category_stats": {
+      "numeric": {
+        "total": 12,
+        "detected": 12,
+        "rate_pct": 100.0
+      },
+      "negation": {
+        "total": 12,
+        "detected": 12,
+        "rate_pct": 100.0
+      },
+      "unsupported_claim": {
+        "total": 12,
+        "detected": 12,
+        "rate_pct": 100.0
+      },
+      "temporal_contradiction": {
+        "total": 12,
+        "detected": 12,
+        "rate_pct": 100.0
+      }
+    }
+  }
+}

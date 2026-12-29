@@ -16,7 +16,7 @@ from agent_eval_gate.checks import (
 )
 from agent_eval_gate.dataset import load_calibration_samples, load_dataset
 from agent_eval_gate.judge import HeuristicGroundednessJudge, calibrate_judge
-from agent_eval_gate.models import AgentTrace, EvalCase, RetrievedDoc, ToolCall
+from agent_eval_gate.models import AgentTrace, RetrievedDoc, ToolCall
 
 EXAMPLES_DIR = Path(__file__).resolve().parents[1] / "examples" / "rag_agent_v1"
 

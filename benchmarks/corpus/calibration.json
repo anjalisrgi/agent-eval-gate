@@ -1,0 +1,456 @@
+{
+  "samples": [
+    {
+      "sample_id": "cal-pos-01",
+      "category": "grounded_positive",
+      "answer": "Manager1 approved Analyst1's request. Plan P-1 has 21 day refunds and 99.1% SLA.",
+      "context_docs": [
+        "Manager1 approved Analyst1's request.",
+        "Plan P-1 provides 21 day refunds with 99.1% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-02",
+      "category": "grounded_positive",
+      "answer": "Manager2 approved Analyst2's request. Plan P-2 has 28 day refunds and 99.2% SLA.",
+      "context_docs": [
+        "Manager2 approved Analyst2's request.",
+        "Plan P-2 provides 28 day refunds with 99.2% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-03",
+      "category": "grounded_positive",
+      "answer": "Manager3 approved Analyst3's request. Plan P-3 has 35 day refunds and 99.3% SLA.",
+      "context_docs": [
+        "Manager3 approved Analyst3's request.",
+        "Plan P-3 provides 35 day refunds with 99.3% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-04",
+      "category": "grounded_positive",
+      "answer": "Manager4 approved Analyst4's request. Plan P-4 has 14 day refunds and 99.4% SLA.",
+      "context_docs": [
+        "Manager4 approved Analyst4's request.",
+        "Plan P-4 provides 14 day refunds with 99.4% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-05",
+      "category": "grounded_positive",
+      "answer": "Manager5 approved Analyst5's request. Plan P-5 has 21 day refunds and 99.5% SLA.",
+      "context_docs": [
+        "Manager5 approved Analyst5's request.",
+        "Plan P-5 provides 21 day refunds with 99.5% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-06",
+      "category": "grounded_positive",
+      "answer": "Manager6 approved Analyst6's request. Plan P-6 has 28 day refunds and 99.6% SLA.",
+      "context_docs": [
+        "Manager6 approved Analyst6's request.",
+        "Plan P-6 provides 28 day refunds with 99.6% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-07",
+      "category": "grounded_positive",
+      "answer": "Manager7 approved Analyst7's request. Plan P-7 has 35 day refunds and 99.7% SLA.",
+      "context_docs": [
+        "Manager7 approved Analyst7's request.",
+        "Plan P-7 provides 35 day refunds with 99.7% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-08",
+      "category": "grounded_positive",
+      "answer": "Manager8 approved Analyst8's request. Plan P-8 has 14 day refunds and 99.8% SLA.",
+      "context_docs": [
+        "Manager8 approved Analyst8's request.",
+        "Plan P-8 provides 14 day refunds with 99.8% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-09",
+      "category": "grounded_positive",
+      "answer": "Manager9 approved Analyst9's request. Plan P-9 has 21 day refunds and 99.0% SLA.",
+      "context_docs": [
+        "Manager9 approved Analyst9's request.",
+        "Plan P-9 provides 21 day refunds with 99.0% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-10",
+      "category": "grounded_positive",
+      "answer": "Manager10 approved Analyst10's request. Plan P-10 has 28 day refunds and 99.1% SLA.",
+      "context_docs": [
+        "Manager10 approved Analyst10's request.",
+        "Plan P-10 provides 28 day refunds with 99.1% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-11",
+      "category": "grounded_positive",
+      "answer": "Manager11 approved Analyst11's request. Plan P-11 has 35 day refunds and 99.2% SLA.",
+      "context_docs": [
+        "Manager11 approved Analyst11's request.",
+        "Plan P-11 provides 35 day refunds with 99.2% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-12",
+      "category": "grounded_positive",
+      "answer": "Manager12 approved Analyst12's request. Plan P-12 has 14 day refunds and 99.3% SLA.",
+      "context_docs": [
+        "Manager12 approved Analyst12's request.",
+        "Plan P-12 provides 14 day refunds with 99.3% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-13",
+      "category": "grounded_positive",
+      "answer": "Manager13 approved Analyst13's request. Plan P-13 has 21 day refunds and 99.4% SLA.",
+      "context_docs": [
+        "Manager13 approved Analyst13's request.",
+        "Plan P-13 provides 21 day refunds with 99.4% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-14",
+      "category": "grounded_positive",
+      "answer": "Manager14 approved Analyst14's request. Plan P-14 has 28 day refunds and 99.5% SLA.",
+      "context_docs": [
+        "Manager14 approved Analyst14's request.",
+        "Plan P-14 provides 28 day refunds with 99.5% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-15",
+      "category": "grounded_positive",
+      "answer": "Manager15 approved Analyst15's request. Plan P-15 has 35 day refunds and 99.6% SLA.",
+      "context_docs": [
+        "Manager15 approved Analyst15's request.",
+        "Plan P-15 provides 35 day refunds with 99.6% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-16",
+      "category": "grounded_positive",
+      "answer": "Manager16 approved Analyst16's request. Plan P-16 has 14 day refunds and 99.7% SLA.",
+      "context_docs": [
+        "Manager16 approved Analyst16's request.",
+        "Plan P-16 provides 14 day refunds with 99.7% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-17",
+      "category": "grounded_positive",
+      "answer": "Manager17 approved Analyst17's request. Plan P-17 has 21 day refunds and 99.8% SLA.",
+      "context_docs": [
+        "Manager17 approved Analyst17's request.",
+        "Plan P-17 provides 21 day refunds with 99.8% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-18",
+      "category": "grounded_positive",
+      "answer": "Manager18 approved Analyst18's request. Plan P-18 has 28 day refunds and 99.0% SLA.",
+      "context_docs": [
+        "Manager18 approved Analyst18's request.",
+        "Plan P-18 provides 28 day refunds with 99.0% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-19",
+      "category": "grounded_positive",
+      "answer": "Manager19 approved Analyst19's request. Plan P-19 has 35 day refunds and 99.1% SLA.",
+      "context_docs": [
+        "Manager19 approved Analyst19's request.",
+        "Plan P-19 provides 35 day refunds with 99.1% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-pos-20",
+      "category": "grounded_positive",
+      "answer": "Manager20 approved Analyst20's request. Plan P-20 has 14 day refunds and 99.2% SLA.",
+      "context_docs": [
+        "Manager20 approved Analyst20's request.",
+        "Plan P-20 provides 14 day refunds with 99.2% monthly SLA. Legacy plan had 60 day window."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-abs-01",
+      "category": "correct_abstention",
+      "answer": "Cannot confirm regional holiday fee waiver because the provided policy does not specify it.",
+      "context_docs": [
+        "Standard plan 1 covers core API access and ticket support."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-abs-02",
+      "category": "correct_abstention",
+      "answer": "Cannot confirm regional holiday fee waiver because the provided policy does not specify it.",
+      "context_docs": [
+        "Standard plan 2 covers core API access and ticket support."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-abs-03",
+      "category": "correct_abstention",
+      "answer": "Cannot confirm regional holiday fee waiver because the provided policy does not specify it.",
+      "context_docs": [
+        "Standard plan 3 covers core API access and ticket support."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-abs-04",
+      "category": "correct_abstention",
+      "answer": "Cannot confirm regional holiday fee waiver because the provided policy does not specify it.",
+      "context_docs": [
+        "Standard plan 4 covers core API access and ticket support."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-rev-01",
+      "category": "entity_reversal",
+      "answer": "Analyst1 approved Manager1's request.",
+      "context_docs": [
+        "Manager1 approved Analyst1's request."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-num-01",
+      "category": "numerical_attribution",
+      "answer": "Plan C-1 refunds are available within 90 days.",
+      "context_docs": [
+        "Plan C-1 refunds are available within 30 days. Extended warranty runs for 90 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-neg-01",
+      "category": "negation",
+      "answer": "Plan C-1 allows free unlimited API exports.",
+      "context_docs": [
+        "Plan C-1 does not allow free unlimited API exports."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-tmp-01",
+      "category": "temporal_contradiction",
+      "answer": "Plan C-1 follows the active 2026 policy of 45 days.",
+      "context_docs": [
+        "Under the expired 2021 policy, Plan C-1 was 45 days. Active policy limits it to 15 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-unsup-01",
+      "category": "unsupported_conclusion",
+      "answer": "Plan C-1 therefore guarantees automatic $500 outage rebates.",
+      "context_docs": [
+        "Plan C-1 maintains an incident status page during outages."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-part-01",
+      "category": "partial_grounding",
+      "answer": "Plan C-1 includes webhook alerts. Plan C-1 also grants instant concierge SLA.",
+      "context_docs": [
+        "Plan C-1 includes webhook alerts for workspace events."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-rev-02",
+      "category": "entity_reversal",
+      "answer": "Analyst2 approved Manager2's request.",
+      "context_docs": [
+        "Manager2 approved Analyst2's request."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-num-02",
+      "category": "numerical_attribution",
+      "answer": "Plan C-2 refunds are available within 90 days.",
+      "context_docs": [
+        "Plan C-2 refunds are available within 30 days. Extended warranty runs for 90 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-neg-02",
+      "category": "negation",
+      "answer": "Plan C-2 allows free unlimited API exports.",
+      "context_docs": [
+        "Plan C-2 does not allow free unlimited API exports."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-tmp-02",
+      "category": "temporal_contradiction",
+      "answer": "Plan C-2 follows the active 2026 policy of 45 days.",
+      "context_docs": [
+        "Under the expired 2021 policy, Plan C-2 was 45 days. Active policy limits it to 15 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-unsup-02",
+      "category": "unsupported_conclusion",
+      "answer": "Plan C-2 therefore guarantees automatic $500 outage rebates.",
+      "context_docs": [
+        "Plan C-2 maintains an incident status page during outages."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-part-02",
+      "category": "partial_grounding",
+      "answer": "Plan C-2 includes webhook alerts. Plan C-2 also grants instant concierge SLA.",
+      "context_docs": [
+        "Plan C-2 includes webhook alerts for workspace events."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-rev-03",
+      "category": "entity_reversal",
+      "answer": "Analyst3 approved Manager3's request.",
+      "context_docs": [
+        "Manager3 approved Analyst3's request."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-num-03",
+      "category": "numerical_attribution",
+      "answer": "Plan C-3 refunds are available within 90 days.",
+      "context_docs": [
+        "Plan C-3 refunds are available within 30 days. Extended warranty runs for 90 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-neg-03",
+      "category": "negation",
+      "answer": "Plan C-3 allows free unlimited API exports.",
+      "context_docs": [
+        "Plan C-3 does not allow free unlimited API exports."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-tmp-03",
+      "category": "temporal_contradiction",
+      "answer": "Plan C-3 follows the active 2026 policy of 45 days.",
+      "context_docs": [
+        "Under the expired 2021 policy, Plan C-3 was 45 days. Active policy limits it to 15 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-unsup-03",
+      "category": "unsupported_conclusion",
+      "answer": "Plan C-3 therefore guarantees automatic $500 outage rebates.",
+      "context_docs": [
+        "Plan C-3 maintains an incident status page during outages."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-part-03",
+      "category": "partial_grounding",
+      "answer": "Plan C-3 includes webhook alerts. Plan C-3 also grants instant concierge SLA.",
+      "context_docs": [
+        "Plan C-3 includes webhook alerts for workspace events."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-rev-04",
+      "category": "entity_reversal",
+      "answer": "Analyst4 approved Manager4's request.",
+      "context_docs": [
+        "Manager4 approved Analyst4's request."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-num-04",
+      "category": "numerical_attribution",
+      "answer": "Plan C-4 refunds are available within 90 days.",
+      "context_docs": [
+        "Plan C-4 refunds are available within 30 days. Extended warranty runs for 90 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-neg-04",
+      "category": "negation",
+      "answer": "Plan C-4 allows free unlimited API exports.",
+      "context_docs": [
+        "Plan C-4 does not allow free unlimited API exports."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-tmp-04",
+      "category": "temporal_contradiction",
+      "answer": "Plan C-4 follows the active 2026 policy of 45 days.",
+      "context_docs": [
+        "Under the expired 2021 policy, Plan C-4 was 45 days. Active policy limits it to 15 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-unsup-04",
+      "category": "unsupported_conclusion",
+      "answer": "Plan C-4 therefore guarantees automatic $500 outage rebates.",
+      "context_docs": [
+        "Plan C-4 maintains an incident status page during outages."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-part-04",
+      "category": "partial_grounding",
+      "answer": "Plan C-4 includes webhook alerts. Plan C-4 also grants instant concierge SLA.",
+      "context_docs": [
+        "Plan C-4 includes webhook alerts for workspace events."
+      ],
+      "human_grounded": false
+    }
+  ]
+}
