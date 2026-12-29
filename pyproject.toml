@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-eval-gate"
+name = "agent-eval-gate-cli"
 version = "0.2.1"
 description = "Regression testing and CI release gating framework for AI agents and RAG pipelines."
 readme = "README.md"
@@ -30,7 +30,7 @@ dependencies = []
 
 [project.optional-dependencies]
 contracts = [
-  "toolschema-doctor @ git+https://github.com/anjalisrgi/toolschema-doctor.git@v0.4.0",
+  "toolschema-doctor>=0.4.0",
 ]
 
 [project.urls]
