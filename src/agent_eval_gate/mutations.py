@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import re
 from dataclasses import asdict, dataclass, replace
+from decimal import Decimal
 from typing import Any
 
 from agent_eval_gate.checks import (
@@ -79,6 +80,54 @@ def _mutate_number(text: str) -> str | None:
         return None
 
 
+_RATE_RE = re.compile(
+    r"(?<![\w.,])(\d+(?:\.\d+)?|\.\d+)(\s*)(%|percent\b|bps?\b|basis points?\b)",
+    re.IGNORECASE,
+)
+_POLICY_RE = re.compile(
+    r"(?<![\w-])(?:not )?(?:required|optional|(?:non[- ]?)?refundable)(?![\w-])",
+    re.IGNORECASE,
+)
+
+
+def _mutate_rate(text: str) -> str | None:
+    """Move the decimal one place left in the first explicit nonzero rate."""
+    for match in _RATE_RE.finditer(text):
+        raw, space, unit = match.groups()
+        value = Decimal(raw)
+        if not value:
+            continue
+        shifted = format(value.scaleb(-1), "f").rstrip("0").rstrip(".")
+        if unit.lower().startswith("basis "):
+            unit = unit.rstrip("sS")
+            if shifted != "1":
+                unit += "S" if unit.isupper() else "s"
+        return text[: match.start()] + shifted + space + unit + text[match.end() :]
+    return None
+
+
+def _mutate_policy(text: str) -> str | None:
+    """Flip one policy term, treating an existing negation as part of it."""
+    match = _POLICY_RE.search(text)
+    if not match:
+        return None
+    original = match.group()
+    term = original.lower()
+    if term.startswith("not "):
+        replacement = term[4:]
+    else:
+        replacement = {
+            "required": "optional",
+            "optional": "required",
+            "refundable": "non-refundable",
+        }.get(term, "refundable")
+    if original.isupper():
+        replacement = replacement.upper()
+    elif original[0].isupper():
+        replacement = replacement.capitalize()
+    return text[: match.start()] + replacement + text[match.end() :]
+
+
 def _mutate_negation(text: str) -> str:
     swaps = (
         (" is allowed ", " is not allowed "),
@@ -151,10 +200,19 @@ def generate_text_mutants(samples: list[JudgeCalibrationSample]) -> list[tuple[s
         if not sample.human_grounded:
             continue
         ans = sample.answer
+        negated = _mutate_negation(ans)
+        for category, mutate in (("rate_drift", _mutate_rate), ("policy_inversion", _mutate_policy)):
+            changed = mutate(ans)
+            # Removing "not" may already be covered by the existing negation mutant.
+            if changed and changed != negated:
+                mutant = replace(
+                    sample, sample_id=f"{sample.sample_id}__{category}", answer=changed, human_grounded=False
+                )
+                mutants.append((category, ans, mutant))
         num_mut = _mutate_number(ans)
         if num_mut:
             mutants.append(("numeric", ans, replace(sample, sample_id=f"{sample.sample_id}__num", answer=num_mut, human_grounded=False)))
-        mutants.append(("negation", ans, replace(sample, sample_id=f"{sample.sample_id}__neg", answer=_mutate_negation(ans), human_grounded=False)))
+        mutants.append(("negation", ans, replace(sample, sample_id=f"{sample.sample_id}__neg", answer=negated, human_grounded=False)))
         ent_mut = _mutate_entity_swap(ans)
         if ent_mut:
             mutants.append(("entity_reversal", ans, replace(sample, sample_id=f"{sample.sample_id}__ent", answer=ent_mut, human_grounded=False)))

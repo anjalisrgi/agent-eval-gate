@@ -26,7 +26,7 @@ flowchart LR
     RUN --> TR["Response & tool traces"]
     TR --> DET["Deterministic checks<br/>(Tool, Args, Retrieval, Efficiency, Reliability)"]
     TR --> JDG["Proposition judge & RAG Inspector<br/>(SVO relations, numbers, temporal, abstention)"]
-    TR --> MUT["Eval Mutation Lab<br/>(12 text & trace mutant families)"]
+    TR --> MUT["Eval Mutation Lab<br/>(14 text & trace mutant families)"]
     SCH["toolschema-doctor<br/>(Contract compatibility)"] --> GATE
     DET --> AGG["Quality, cost/success, retry cost & 95% CI"]
     JDG --> AGG
@@ -63,7 +63,9 @@ Measured offline on **strictly separated splits** (`48` calibration samples for 
 | `heuristic_lexical` (bag-of-context baseline) | `75.29%` (`[68.30%, 81.17%]`) | `33.33%` | `16.28%` | `72.00%` / `83.72%` / `77.42%` | `0.505` | `0.160 ms` |
 | `proposition_aligned` (default v0.2.0) | `100.00%` (`[97.79%, 100.00%]`) | `0.00%` | `0.00%` | `100.00%` / `100.00%` / `100.00%` | `1.000` | `0.432 ms` |
 
-Across the curated `48`-sample calibration set, **Eval Mutation Lab** achieved a **95.65% Mutation Score** (`88/92` injected semantic mutants caught; 4 escaped when removing `"not"` inside an explicit abstention phrase).
+Across the curated `48`-sample calibration set, **Eval Mutation Lab** caught **108 of 112** injected changes (96.43%), including all 20 rate changes. Four changes removing `"not"` from an abstention still escaped detection.
+
+`rate_drift` shifts the first nonzero percentage or basis-point rate by one decimal place (for example, `15%` becomes `1.5%`). `policy_inversion` flips a policy term such as `required` to `optional` or `refundable` to `non-refundable`. The calibration set has no matching policy terms, so that category is covered separately in the unit tests.
 
 ## Installation
 
