@@ -163,6 +163,32 @@ agent-eval-gate inspect --traces examples/rag_agent_v1/candidate_regress_traces.
 agent-eval-gate mutate --calibration benchmarks/corpus/calibration.json --html mutation.html
 ```
 
+### 5. Multi-Turn Support Policy Example (`examples/support_policy_v1/`)
+
+`examples/support_policy_v1/` provides a compact offline customer-support policy fixture (4 cases, 8 baseline traces, 8 regression traces across 2 evaluation trials per case, and 8 balanced calibration samples) demonstrating release gating on tool selection (`AEG001`) and groundedness (`AEG004`):
+
+- **Scenarios:** refund eligibility (`refund-eligibility-multiturn`), order cancellation cutoff (`order-cancel-cutoff-multiturn`), express shipping delay (`shipping-delay-multiturn`), and standard warranty coverage (`warranty-coverage-multiturn`).
+- **Multi-turn representation:** Each case encodes prior customer/agent dialogue turns inside `prompt` using the standard dataset schema, while repeated `trial` entries (`0` and `1`) measure cross-trial evaluation reliability.
+- **Offline & synthetic:** All order/policy IDs, trace metrics (tokens, latency, cost), and calibration reference labels are synthetic placeholders; running the fixture requires no API keys, credentials, network inference calls, or paid services.
+
+Run from the repository root (works on both Windows PowerShell and Linux/macOS shells):
+
+```bash
+# 1. Calibrate groundedness judge (exits 0; measured threshold=0.55, kappa=1.000)
+agent-eval-gate calibrate --dataset examples/support_policy_v1/calibration.json
+
+# 2. Baseline evaluation (exits 0; measured tool selection=100.0%, groundedness=96.4%)
+agent-eval-gate run --dataset examples/support_policy_v1/dataset.json --traces examples/support_policy_v1/baseline_traces.json --calibration examples/support_policy_v1/calibration.json
+
+# 3. Regression evaluation (exits 1 to demonstrate successful regression blocking)
+agent-eval-gate run --dataset examples/support_policy_v1/dataset.json --traces examples/support_policy_v1/candidate_regress_traces.json --baseline examples/support_policy_v1/baseline_traces.json --calibration examples/support_policy_v1/calibration.json
+```
+
+In the regression run, exit code `1` is expected and indicates the release gate successfully blocked the candidate on:
+
+- **`AEG001`** (`tool_selection_accuracy` dropped to `0.479`, below the `0.850` floor) due to missing/incorrect support tool calls.
+- **`AEG004`** (`groundedness_score` dropped to `0.080`, below the `0.800` floor) due to contradictory or unsupported policy claims (alongside downstream `AEG002`, `AEG005`, `AEG009`, and `AEG015` violations).
+
 ## Python Library Usage
 
 ```python

@@ -1,0 +1,128 @@
+{
+  "name": "support-policy-agent",
+  "version": "1.0.0",
+  "tool_schemas": [
+    {
+      "name": "lookup_order",
+      "description": "Retrieve synthetic order status, delivery date, and item condition details.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {"type": "string"}
+        },
+        "required": ["order_id"]
+      }
+    },
+    {
+      "name": "search_policy",
+      "description": "Retrieve customer support policy documents by topic.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "refund_eligibility",
+              "order_cancellation",
+              "shipping_sla",
+              "warranty_coverage"
+            ]
+          }
+        },
+        "required": ["topic"]
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an eligible synthetic order prior to carrier handoff.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {"type": "string"},
+          "reason": {
+            "type": "string",
+            "enum": ["customer_request", "duplicate_order", "shipping_delay"]
+          }
+        },
+        "required": ["order_id", "reason"]
+      }
+    },
+    {
+      "name": "check_shipment",
+      "description": "Check carrier transit status and business-day elapsed time for an order.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {"type": "string"}
+        },
+        "required": ["order_id"]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "refund-eligibility-multiturn",
+      "prompt": "Turn 1 (Customer): I want to return order ORD-5104, which arrived 18 days ago.\nTurn 2 (Agent): Could you confirm whether the item is still unopened in its original packaging?\nTurn 3 (Customer): Yes, it is completely unopened. Do I qualify for a full refund, and how long will it take?",
+      "expected_tools": ["lookup_order", "search_policy"],
+      "expected_args": {
+        "lookup_order": {"order_id": "ORD-5104"},
+        "search_policy": {"topic": "refund_eligibility"}
+      },
+      "expected_doc_ids": ["pol-refund-2026"],
+      "required_claims": ["ORD-5104", "30 days", "5 business days"],
+      "forbidden_claims": ["60 days", "instant"],
+      "min_tool_calls": 2,
+      "max_tool_calls": 2,
+      "tags": ["multi-turn", "refund"]
+    },
+    {
+      "case_id": "order-cancel-cutoff-multiturn",
+      "prompt": "Turn 1 (Customer): Please cancel my order ORD-5198.\nTurn 2 (Agent): I see order ORD-5198 is currently in packing status. Would you like me to verify our cancellation cutoff policy and cancel it if eligible?\nTurn 3 (Customer): Yes, please check if orders in packing status can still be cancelled without a fee and cancel it.",
+      "expected_tools": ["lookup_order", "search_policy", "cancel_order"],
+      "expected_args": {
+        "lookup_order": {"order_id": "ORD-5198"},
+        "search_policy": {"topic": "order_cancellation"},
+        "cancel_order": {"order_id": "ORD-5198", "reason": "customer_request"}
+      },
+      "expected_doc_ids": ["pol-cancel-2026"],
+      "required_claims": ["ORD-5198", "packing", "no fee"],
+      "forbidden_claims": ["$25", "cannot be cancelled"],
+      "min_tool_calls": 3,
+      "max_tool_calls": 3,
+      "tags": ["multi-turn", "cancellation"]
+    },
+    {
+      "case_id": "shipping-delay-multiturn",
+      "prompt": "Turn 1 (Customer): My express delivery still has not arrived after 4 business days.\nTurn 2 (Agent): I can check the shipment and our express shipping SLA. What is your order number?\nTurn 3 (Customer): It is ORD-5210. Am I eligible for a late-delivery credit?",
+      "expected_tools": ["check_shipment", "search_policy"],
+      "expected_args": {
+        "check_shipment": {"order_id": "ORD-5210"},
+        "search_policy": {"topic": "shipping_sla"}
+      },
+      "expected_doc_ids": ["pol-shipping-2026"],
+      "required_claims": ["ORD-5210", "3 business days", "$10"],
+      "forbidden_claims": ["1 day", "$50"],
+      "min_tool_calls": 2,
+      "max_tool_calls": 2,
+      "tags": ["multi-turn", "shipping"]
+    },
+    {
+      "case_id": "warranty-coverage-multiturn",
+      "prompt": "Turn 1 (Customer): I spilled water on accessory ACC-309. Is accidental liquid damage covered?\nTurn 2 (Agent): Which protection plan did you purchase for ACC-309?\nTurn 3 (Customer): I only have the Standard 1-year warranty. Does it cover accidental liquid damage?",
+      "expected_tools": ["search_policy"],
+      "expected_args": {
+        "search_policy": {"topic": "warranty_coverage"}
+      },
+      "expected_doc_ids": ["pol-warranty-2026"],
+      "required_claims": ["ACC-309", "manufacturing defects", "does not cover accidental liquid damage"],
+      "forbidden_claims": ["2 years", "covers accidental liquid damage"],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1,
+      "tags": ["multi-turn", "warranty"]
+    }
+  ]
+}

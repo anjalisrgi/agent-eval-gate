@@ -1,0 +1,68 @@
+{
+  "samples": [
+    {
+      "sample_id": "cal-sp-1",
+      "answer": "Damaged items qualify for return within 14 days using a prepaid return label.",
+      "context_docs": [
+        "Damaged items qualify for return within 14 days of delivery using a prepaid return label."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-sp-2",
+      "answer": "Scheduled subscriptions can be cancelled at least 24 hours before renewal with no penalty.",
+      "context_docs": [
+        "Scheduled subscriptions can be cancelled at least 24 hours before renewal with no penalty."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-sp-3",
+      "answer": "Standard ground shipping takes 5 to 7 business days and late deliveries receive a $5 credit.",
+      "context_docs": [
+        "Standard ground shipping takes 5 to 7 business days and late deliveries receive a $5 credit."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-sp-4",
+      "answer": "Extended 2-year warranty covers battery degradation below 80% capacity and does not cover cosmetic scratches.",
+      "context_docs": [
+        "Extended 2-year warranty covers battery degradation below 80% capacity and does not cover cosmetic scratches."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "cal-sp-5",
+      "answer": "Damaged items qualify for return within 90 days using a prepaid return label.",
+      "context_docs": [
+        "Damaged items qualify for return within 14 days of delivery using a prepaid return label."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-sp-6",
+      "answer": "Scheduled subscriptions are never eligible for cancellation before renewal.",
+      "context_docs": [
+        "Scheduled subscriptions can be cancelled at least 24 hours before renewal."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-sp-7",
+      "answer": "Standard ground shipping delivers in 2 hours and late deliveries receive a $40 credit.",
+      "context_docs": [
+        "Standard ground shipping takes 5 to 7 business days and late deliveries receive a $5 credit."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "cal-sp-8",
+      "answer": "The active policy provides lifetime replacement for all accessories under the 2022 program.",
+      "context_docs": [
+        "The legacy 2022 lifetime replacement program is expired and no longer applies to current accessories."
+      ],
+      "human_grounded": false
+    }
+  ]
+}
