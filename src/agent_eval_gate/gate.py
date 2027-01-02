@@ -309,3 +309,56 @@ def format_github_annotations(report: GateReport) -> str:
         f"::{'error' if v.severity == 'error' else 'warning'}::{v.code} [{v.metric}]: {v.message}"
         for v in report.violations
     )
+
+
+def format_sarif_report(report: GateReport, *, artifact_uri: str = "traces.json") -> str:
+    """Serialize gate violations as SARIF 2.1.0 JSON for GitHub Code Scanning."""
+    import json
+
+    from agent_eval_gate._version import __version__
+
+    rules: dict[str, dict[str, object]] = {}
+    results: list[dict[str, object]] = []
+    level_by_severity = {"error": "error", "warning": "warning", "info": "note"}
+
+    for v in report.violations:
+        rules.setdefault(
+            v.code,
+            {
+                "id": v.code,
+                "shortDescription": {"text": v.metric.replace("_", " ").title()},
+            },
+        )
+        results.append(
+            {
+                "ruleId": v.code,
+                "level": level_by_severity.get(v.severity, "warning"),
+                "message": {"text": v.message},
+                "locations": [
+                    {
+                        "physicalLocation": {
+                            "artifactLocation": {"uri": artifact_uri},
+                        }
+                    }
+                ],
+            }
+        )
+
+    payload = {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "agent-eval-gate",
+                        "version": __version__,
+                        "informationUri": "https://github.com/anjalisrgi/agent-eval-gate",
+                        "rules": list(rules.values()),
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+    return json.dumps(payload, indent=2)

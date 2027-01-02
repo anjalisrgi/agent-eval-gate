@@ -19,6 +19,7 @@ from agent_eval_gate.gate import (
     evaluate_release_gate,
     format_github_annotations,
     format_markdown_report,
+    format_sarif_report,
     format_text_report,
 )
 from agent_eval_gate.inspector import (
@@ -91,7 +92,7 @@ def _metrics_from_report_file(path: Path) -> AggregateMetrics:
     return AggregateMetrics(**raw)
 
 
-def _emit_report(report, fmt: str, out_path: Path | None) -> int:
+def _emit_report(report, fmt: str, out_path: Path | None, *, artifact_uri: str = "traces.json") -> int:
     if out_path is not None:
         out_path.write_text(json.dumps(report.to_dict(), indent=2) + "\n", encoding="utf-8")
 
@@ -101,6 +102,8 @@ def _emit_report(report, fmt: str, out_path: Path | None) -> int:
         print(format_markdown_report(report))
     elif fmt == "github":
         print(format_github_annotations(report))
+    elif fmt == "sarif":
+        print(format_sarif_report(report, artifact_uri=artifact_uri))
     else:
         print(format_text_report(report))
     return report.exit_code
@@ -124,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--calibration", type=Path, default=None, help="Optional human judge calibration JSON.")
     p_run.add_argument("--thresholds", type=Path, default=None, help="Optional GateThresholds JSON.")
     p_run.add_argument("--judge", choices=("proposition", "heuristic"), default="proposition")
-    p_run.add_argument("--format", choices=("text", "json", "markdown", "github"), default="text")
+    p_run.add_argument("--format", choices=("text", "json", "markdown", "github", "sarif"), default="text")
     p_run.add_argument("-o", "--output", type=Path, default=None, help="Write JSON report to file.")
 
     p_cmp = sub.add_parser("compare", help="Compare saved baseline and candidate JSON reports.")
@@ -218,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
             candidate_tools=cand_tools,
             calibration=calibration,
         )
-        return _emit_report(report, args.format, args.output)
+        return _emit_report(report, args.format, args.output, artifact_uri=args.traces.as_posix())
 
     if args.command == "compare":
         thresholds = load_thresholds(args.thresholds) if args.thresholds else GateThresholds()
