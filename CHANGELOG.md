@@ -4,6 +4,13 @@ All notable changes to `agent-eval-gate` are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- **Zero-baseline, missing-data, and policy decisions (`gate.py`, `models.py`)**: handle `0 -> 0`, `0 -> >0` (percentage undefined), zero successful trials (`no_successful_trials`), missing/non-finite (`NaN`, `+inf`, `-inf`) metrics **and** thresholds (fail-closed instead of silently passing `<` comparisons or crashing `round()`), disabled policies, and absent calibration vs valid `cohens_kappa == 0.0` explicitly in `metric_decisions`, text, and Markdown output.
+- Added optional explicit absolute thresholds and `require_calibration`, `require_tool_contracts`, and `fail_on_undefined_baseline` flags on `GateThresholds` while preserving existing defaults and `two_proportion_significance`.
+- Added paired `(case_id, trial)` transition reporting when `baseline_trials` is passed, plus illustrative example (`examples/paired_case_churn_example.md`).
+- **CI**: add explicit `permissions: contents: read` to `.github/workflows/ci.yml`.
+- **Packaging**: migrate `pyproject.toml` to PEP 639 (`setuptools>=77.0.0`, `license = "MIT"`, `license-files = ["LICENSE"]`, remove deprecated license classifier).
+
 ## [0.2.1] - 2026-12-29
 
 ### Added

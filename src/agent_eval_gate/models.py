@@ -228,6 +228,13 @@ class GateThresholds:
     min_judge_kappa: float = 0.60
     fail_on_breaking_contracts: bool = True
     max_cost_per_success_increase_pct: float | None = 35.0
+    max_token_increase_abs: float | None = None
+    max_cost_increase_abs_usd: float | None = None
+    max_cost_per_success_abs_usd: float | None = None
+    max_latency_increase_abs_ms: float | None = None
+    require_calibration: bool = False
+    require_tool_contracts: bool = False
+    fail_on_undefined_baseline: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -259,6 +266,7 @@ class GateReport:
     baseline_deltas: dict[str, float] = field(default_factory=dict)
     contract_changes: tuple[dict[str, Any], ...] = ()
     calibration: CalibrationMetrics | None = None
+    metric_decisions: tuple[dict[str, Any], ...] = ()
 
     @property
     def exit_code(self) -> int:
@@ -272,5 +280,6 @@ class GateReport:
             "baseline_deltas": self.baseline_deltas,
             "contract_changes": list(self.contract_changes),
             "calibration": self.calibration.to_dict() if self.calibration else None,
+            "metric_decisions": list(self.metric_decisions),
             "trials": [t.to_dict() for t in self.trials],
         }
