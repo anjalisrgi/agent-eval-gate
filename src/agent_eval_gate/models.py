@@ -148,6 +148,40 @@ class JudgeComparisonResult:
 
 
 @dataclass(frozen=True, slots=True)
+class JudgeSampleDecision:
+    """Single judge's score and thresholded decision for one sample."""
+
+    judge_name: str
+    score: float
+    threshold: float
+    predicted_grounded: bool
+    matches_human: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True, slots=True)
+class JudgeDisagreement:
+    """Sample where two or more judges produced different thresholded decisions."""
+
+    sample_id: str
+    sample_index: int
+    answer: str
+    human_grounded: bool
+    decisions: tuple[JudgeSampleDecision, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "sample_id": self.sample_id,
+            "sample_index": self.sample_index,
+            "answer": self.answer,
+            "human_grounded": self.human_grounded,
+            "decisions": [d.to_dict() for d in self.decisions],
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class TrialEvaluation:
     """Deterministic and judge scores for a single (case_id, trial) trace."""
 

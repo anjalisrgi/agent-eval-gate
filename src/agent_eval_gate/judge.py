@@ -13,6 +13,8 @@ from agent_eval_gate.models import (
     CalibrationMetrics,
     JudgeCalibrationSample,
     JudgeComparisonResult,
+    JudgeDisagreement,
+    JudgeSampleDecision,
 )
 
 _NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?%?")
@@ -456,3 +458,55 @@ def compare_judges(
             )
         )
     return results
+
+
+def find_judge_disagreements(
+    heldout_samples: list[JudgeCalibrationSample],
+    *,
+    calibration_samples: list[JudgeCalibrationSample] | None = None,
+    judges: dict[str, GroundednessJudge] | None = None,
+    thresholds: dict[str, float] | None = None,
+) -> list[JudgeDisagreement]:
+    """Return every sample where two or more judges produce different thresholded decisions."""
+    if not heldout_samples:
+        raise ValueError("Held-out samples cannot be empty.")
+
+    active_judges = judges or {
+        "heuristic_lexical": HeuristicGroundednessJudge(),
+        "proposition_aligned": PropositionGroundednessJudge(),
+    }
+    cal_split = calibration_samples or heldout_samples
+    resolved_thresholds: dict[str, float] = {}
+    for name, judge in active_judges.items():
+        if thresholds is not None and name in thresholds:
+            resolved_thresholds[name] = thresholds[name]
+        else:
+            resolved_thresholds[name] = calibrate_judge(cal_split, judge=judge).threshold
+
+    disagreements: list[JudgeDisagreement] = []
+    for idx, sample in enumerate(heldout_samples):
+        decisions: list[JudgeSampleDecision] = []
+        for name, judge in active_judges.items():
+            score = round(judge.score(sample.answer, sample.context_docs), 4)
+            thresh = resolved_thresholds[name]
+            predicted = score >= thresh
+            decisions.append(
+                JudgeSampleDecision(
+                    judge_name=name,
+                    score=score,
+                    threshold=thresh,
+                    predicted_grounded=predicted,
+                    matches_human=(predicted == sample.human_grounded),
+                )
+            )
+        if len({d.predicted_grounded for d in decisions}) > 1:
+            disagreements.append(
+                JudgeDisagreement(
+                    sample_id=sample.sample_id,
+                    sample_index=idx,
+                    answer=sample.answer,
+                    human_grounded=sample.human_grounded,
+                    decisions=tuple(decisions),
+                )
+            )
+    return disagreements
