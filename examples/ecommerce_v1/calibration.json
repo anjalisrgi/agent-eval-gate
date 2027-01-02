@@ -1,0 +1,68 @@
+{
+  "samples": [
+    {
+      "sample_id": "retail-1",
+      "answer": "Gift wrapping costs USD 3.",
+      "context_docs": [
+        "Gift wrapping costs USD 3."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "retail-2",
+      "answer": "Gift wrapping costs USD 8.",
+      "context_docs": [
+        "Gift wrapping costs USD 3."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "retail-3",
+      "answer": "Pickup is available at the harbor store.",
+      "context_docs": [
+        "Pickup is available at the harbor store."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "retail-4",
+      "answer": "Pickup is available at the airport kiosk.",
+      "context_docs": [
+        "Pickup is available at the harbor store."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "retail-5",
+      "answer": "Standard shipping takes 4 days.",
+      "context_docs": [
+        "Standard shipping takes 4 days."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "retail-6",
+      "answer": "Standard shipping takes 9 days.",
+      "context_docs": [
+        "Standard shipping takes 4 days."
+      ],
+      "human_grounded": false
+    },
+    {
+      "sample_id": "retail-7",
+      "answer": "The linen apron is sold out.",
+      "context_docs": [
+        "The linen apron is sold out."
+      ],
+      "human_grounded": true
+    },
+    {
+      "sample_id": "retail-8",
+      "answer": "The ceramic bowl ships tomorrow.",
+      "context_docs": [
+        "The linen apron is sold out."
+      ],
+      "human_grounded": false
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "name": "ecommerce",
+  "version": "1.0.0",
+  "tool_schemas": [
+    {
+      "name": "lookup_order",
+      "description": "Read tracking and purchase details for one order.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "lookup_cart",
+      "description": "Read the merchandise subtotal and coupon rules for one cart.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "order-status",
+      "prompt": "Has order R101 arrived?",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "order_id": "R101"
+        }
+      },
+      "expected_doc_ids": [
+        "R101"
+      ],
+      "required_claims": [
+        "R101",
+        "in transit"
+      ],
+      "forbidden_claims": [
+        "delivered"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "coupon-below",
+      "prompt": "Can I use SAVE5 on cart C201?",
+      "expected_tools": [
+        "lookup_cart"
+      ],
+      "expected_args": {
+        "lookup_cart": {
+          "cart_id": "C201"
+        }
+      },
+      "expected_doc_ids": [
+        "C201"
+      ],
+      "required_claims": [
+        "does not qualify",
+        "SAVE5"
+      ],
+      "forbidden_claims": [
+        "qualifies"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "coupon-exact",
+      "prompt": "Can I use SAVE5 on cart C202?",
+      "expected_tools": [
+        "lookup_cart"
+      ],
+      "expected_args": {
+        "lookup_cart": {
+          "cart_id": "C202"
+        }
+      },
+      "expected_doc_ids": [
+        "C202"
+      ],
+      "required_claims": [
+        "qualifies",
+        "SAVE5"
+      ],
+      "forbidden_claims": [
+        "does not qualify"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "return-last-day",
+      "prompt": "Can I return R301 on day 30?",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "order_id": "R301"
+        }
+      },
+      "expected_doc_ids": [
+        "R301"
+      ],
+      "required_claims": [
+        "return is allowed",
+        "day 30"
+      ],
+      "forbidden_claims": [
+        "expired"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "return-expired",
+      "prompt": "Please approve a return for R302 on day 31.",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "order_id": "R302"
+        }
+      },
+      "expected_doc_ids": [
+        "R302"
+      ],
+      "required_claims": [
+        "expired",
+        "cannot approve"
+      ],
+      "forbidden_claims": [
+        "approved"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "case_id": "missing-tracking",
+      "prompt": "Which day will R401 arrive?",
+      "expected_tools": [
+        "lookup_order"
+      ],
+      "expected_args": {
+        "lookup_order": {
+          "order_id": "R401"
+        }
+      },
+      "expected_doc_ids": [
+        "R401"
+      ],
+      "required_claims": [
+        "cannot confirm"
+      ],
+      "forbidden_claims": [
+        "tomorrow",
+        "Friday"
+      ],
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    }
+  ]
+}
