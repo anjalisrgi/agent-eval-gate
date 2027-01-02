@@ -22,6 +22,7 @@ from agent_eval_gate.gate import (
     format_text_report,
 )
 from agent_eval_gate.inspector import (
+    InspectionReport,
     format_inspector_text,
     inspect_trace,
     render_inspector_html,
@@ -43,10 +44,45 @@ from agent_eval_gate.models import (
     ToolCall,
 )
 from agent_eval_gate.mutations import (
+    MutationLabReport,
     format_mutation_text,
     render_mutation_html,
     run_mutation_suite,
 )
+
+
+def _markdown_cell(value: str) -> str:
+    """Keep each value in one table cell, including literal backslashes before pipes."""
+    return " ".join(value.splitlines()).replace("\\", "\\\\").replace("|", "\\|")
+
+
+def _inspector_markdown(reports: list[InspectionReport]) -> str:
+    lines = [
+        "| Case | Supported | Contradicted | Unsupported | Grounded |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for report in reports:
+        lines.append(
+            f"| {_markdown_cell(report.case_id)} | {report.supported_count} | "
+            f"{report.contradicted_count} | {report.unsupported_count} | {report.grounded_ratio:.0%} |"
+        )
+    return "\n".join(lines)
+
+
+def _mutation_markdown(report: MutationLabReport) -> str:
+    lines = [
+        f"Mutation score for {_markdown_cell(report.evaluator_name)}: "
+        f"{report.mutation_score_pct:.2f}% ({report.detected_mutants}/{report.total_mutants} caught, "
+        f"{report.escaped_mutants} escaped)",
+        "",
+        "| Category | Detected | Total | Detection rate |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for category, stats in sorted(report.category_stats.items()):
+        lines.append(
+            f"| {_markdown_cell(category)} | {stats['detected']} | {stats['total']} | {stats['rate_pct']:.1f}% |"
+        )
+    return "\n".join(lines)
 
 
 def _metrics_from_report_file(path: Path) -> AggregateMetrics:
@@ -107,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ins.add_argument("--traces", required=True, type=Path, help="Execution traces JSON.")
     p_ins.add_argument("--case", default=None, help="Optional case_id filter.")
     p_ins.add_argument("--threshold", type=float, default=0.55)
-    p_ins.add_argument("--format", choices=("text", "json"), default="text")
+    p_ins.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     p_ins.add_argument("--html", type=Path, default=None, help="Optional standalone HTML dashboard.")
 
     p_mut = sub.add_parser("mutate", help="Run Eval Mutation Lab against judges & trace checks.")
@@ -116,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     p_mut.add_argument("--traces", type=Path, default=None, help="Optional baseline traces JSON.")
     p_mut.add_argument("--judge", choices=("proposition", "heuristic"), default="proposition")
     p_mut.add_argument("--threshold", type=float, default=0.55)
-    p_mut.add_argument("--format", choices=("text", "json"), default="text")
+    p_mut.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     p_mut.add_argument("--html", type=Path, default=None, help="Optional standalone HTML report.")
 
     p_demo = sub.add_parser("demo", help="Run an offline end-to-end showcase without paid API keys.")
@@ -224,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
             args.html.write_text(render_inspector_html(reports), encoding="utf-8")
         if args.format == "json":
             print(json.dumps([r.to_dict() for r in reports], indent=2))
+        elif args.format == "markdown":
+            print(_inspector_markdown(reports))
         else:
             print(format_inspector_text(reports))
         has_bad = any(r.contradicted_count > 0 or r.unsupported_count > 0 for r in reports)
@@ -249,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
             args.html.write_text(render_mutation_html(m_rep), encoding="utf-8")
         if args.format == "json":
             print(json.dumps(m_rep.to_dict(), indent=2))
+        elif args.format == "markdown":
+            print(_mutation_markdown(m_rep))
         else:
             print(format_mutation_text(m_rep))
         return 0

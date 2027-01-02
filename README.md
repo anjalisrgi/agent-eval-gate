@@ -161,6 +161,8 @@ Gate violations:
 agent-eval-gate demo --html docs/rag_inspector_demo.html
 agent-eval-gate inspect --traces examples/rag_agent_v1/candidate_regress_traces.json --html inspector.html
 agent-eval-gate mutate --calibration benchmarks/corpus/calibration.json --html mutation.html
+agent-eval-gate inspect --traces examples/rag_agent_v1/candidate_regress_traces.json --format markdown
+agent-eval-gate mutate --calibration benchmarks/corpus/calibration.json --format markdown
 ```
 
 ### 5. Multi-Turn Support Policy Example (`examples/support_policy_v1/`)
