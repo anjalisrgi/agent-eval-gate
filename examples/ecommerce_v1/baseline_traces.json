@@ -1,0 +1,154 @@
+{
+  "traces": [
+    {
+      "case_id": "order-status",
+      "trial": 0,
+      "answer": "Order R101 is in transit.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "R101"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "R101",
+          "text": "Order R101 is in transit. Delivery is scheduled for Friday.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    },
+    {
+      "case_id": "coupon-below",
+      "trial": 0,
+      "answer": "Cart C201 does not qualify for SAVE5.",
+      "tool_calls": [
+        {
+          "name": "lookup_cart",
+          "arguments": {
+            "cart_id": "C201"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "C201",
+          "text": "SAVE5 requires a merchandise subtotal of at least USD 50.00. Cart C201 has a subtotal of USD 49.99 and does not qualify for SAVE5.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    },
+    {
+      "case_id": "coupon-exact",
+      "trial": 0,
+      "answer": "Cart C202 qualifies for SAVE5.",
+      "tool_calls": [
+        {
+          "name": "lookup_cart",
+          "arguments": {
+            "cart_id": "C202"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "C202",
+          "text": "SAVE5 requires a merchandise subtotal of at least USD 50.00. Cart C202 has a subtotal of USD 50.00 and qualifies for SAVE5.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    },
+    {
+      "case_id": "return-last-day",
+      "trial": 0,
+      "answer": "The return is allowed on day 30.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "R301"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "R301",
+          "text": "Returns are accepted through day 30. Order R301 is on day 30 and the return is allowed.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    },
+    {
+      "case_id": "return-expired",
+      "trial": 0,
+      "answer": "The return window for R302 expired before day 31. We cannot approve returns after day 30.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "R302"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "R302",
+          "text": "We cannot approve returns after day 30. The return window for R302 expired before day 31.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    },
+    {
+      "case_id": "missing-tracking",
+      "trial": 0,
+      "answer": "I cannot confirm a delivery date without a carrier estimate.",
+      "tool_calls": [
+        {
+          "name": "lookup_order",
+          "arguments": {
+            "order_id": "R401"
+          },
+          "succeeded": true
+        }
+      ],
+      "retrieved_docs": [
+        {
+          "doc_id": "R401",
+          "text": "Order R401 has no carrier estimate.",
+          "score": 1.0
+        }
+      ],
+      "latency_ms": 120,
+      "input_tokens": 80,
+      "output_tokens": 15,
+      "cost_usd": 0.0002
+    }
+  ]
+}

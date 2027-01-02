@@ -1,0 +1,36 @@
+{
+  "tools": [
+    {
+      "name": "lookup_order",
+      "description": "Read tracking and purchase details for one order.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "lookup_cart",
+      "description": "Read the merchandise subtotal and coupon rules for one cart.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cart_id"
+        ]
+      }
+    }
+  ]
+}
